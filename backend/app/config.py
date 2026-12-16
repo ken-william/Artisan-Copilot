@@ -14,12 +14,14 @@ class Settings(BaseSettings):
     )
 
     database_url: str = f"sqlite:///{DEFAULT_DB_PATH}"
+    neo4j_uri: str = "bolt://localhost:7687"
+    neo4j_user: str = "neo4j"
+    neo4j_password: str = ""
     google_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.1-flash-lite"
     airtable_api_key: str = ""
     airtable_base_id: str = "appfA4pg9xg4kCVTH"
-    openrouteservice_api_key: str = ""
-    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173,https://ken-william.github.io"
 
     @property
     def root_dir(self) -> Path:
