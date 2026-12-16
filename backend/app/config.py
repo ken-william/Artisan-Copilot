@@ -1,0 +1,45 @@
+from pathlib import Path
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+DEFAULT_DB_PATH = ROOT_DIR / "data" / "artisan_copilot.db"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=str(ROOT_DIR / ".env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    database_url: str = f"sqlite:///{DEFAULT_DB_PATH}"
+    google_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash"
+    airtable_api_key: str = ""
+    airtable_base_id: str = "appfA4pg9xg4kCVTH"
+    openrouteservice_api_key: str = ""
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+
+    @property
+    def root_dir(self) -> Path:
+        return ROOT_DIR
+
+    @property
+    def data_raw_dir(self) -> Path:
+        return ROOT_DIR / "data" / "raw"
+
+    @property
+    def okf_dir(self) -> Path:
+        return ROOT_DIR / "data" / "okf"
+
+    @property
+    def resolved_database_url(self) -> str:
+        url = self.database_url.strip()
+        if url.startswith("sqlite:///./"):
+            rel = url.removeprefix("sqlite:///./")
+            return f"sqlite:///{(ROOT_DIR / rel).resolve()}"
+        return url
+
+
+settings = Settings()
