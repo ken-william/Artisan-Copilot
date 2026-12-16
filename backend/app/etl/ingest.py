@@ -64,7 +64,7 @@ SCANNED_INVOICES = [
         "total_ht": 15284.43,
         "total_ttc": 18341.32,
         "payment_note": "",
-        "scan_filename": "scan_DOC_20260452.jpg",
+        "scan_filename": "scan_IMG_20260569.jpg",
         "lines": [
             ("BAIE ALU 240", "BAIE-ALU-240", "Baie coulissante alu 240", 8, 1548.72),
             ("FEN BOIS 2V", "FEN-BOIS-2V", "Fenêtre bois 2 vantaux", 1, 499.47),
@@ -78,7 +78,7 @@ SCANNED_INVOICES = [
         "total_ht": 6785.79,
         "total_ttc": 8142.95,
         "payment_note": "PAYÉ",
-        "scan_filename": "scan_IMG_20260569.jpg",
+        "scan_filename": "scan_Numerisation_20260392.jpg",
         "lines": [
             ("FEN PVC 2V", "FEN-PVC-2V", "Fenêtre PVC 2 vantaux", 6, 379.79),
             ("BAIE ALU 240", "BAIE-ALU-240", "Baie coulissante alu 240", 3, 1502.35),
@@ -91,7 +91,7 @@ SCANNED_INVOICES = [
         "total_ht": 9818.19,
         "total_ttc": 11781.83,
         "payment_note": "voir avoir",
-        "scan_filename": "scan_Numerisation_20260392.jpg",
+        "scan_filename": "scan_DOC_20260452.jpg",
         "lines": [
             ("FEN-ALU-1V", "FEN-ALU-1V", "Fenêtre alu 1 vantail", 2, 367.68),
             ("PF-PVC", "PF-PVC", "Porte-fenêtre PVC", 8, 567.58),

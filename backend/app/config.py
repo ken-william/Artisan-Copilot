@@ -15,7 +15,7 @@ class Settings(BaseSettings):
 
     database_url: str = f"sqlite:///{DEFAULT_DB_PATH}"
     google_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.1-flash-lite"
     airtable_api_key: str = ""
     airtable_base_id: str = "appfA4pg9xg4kCVTH"
     openrouteservice_api_key: str = ""
