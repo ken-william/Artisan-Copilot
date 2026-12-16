@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     airtable_api_key: str = ""
     airtable_base_id: str = "appfA4pg9xg4kCVTH"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173,https://ken-william.github.io"
+    cors_origin_regex: str = r"https://.*\.vercel\.app"
 
     @property
     def root_dir(self) -> Path:

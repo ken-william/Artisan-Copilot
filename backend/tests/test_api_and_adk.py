@@ -8,6 +8,20 @@ from app.api.main import app
 
 def test_api_health_okf_graph_and_kpis():
     with TestClient(app) as client:
+        r_root = client.get("/")
+        assert r_root.status_code == 200
+        assert r_root.json()["status"] == "ok"
+
+        r_cors = client.options(
+            "/api/chat",
+            headers={
+                "Origin": "https://artisan-copilot-preview.vercel.app",
+                "Access-Control-Request-Method": "POST",
+            },
+        )
+        assert r_cors.status_code == 200
+        assert r_cors.headers.get("access-control-allow-origin") == "https://artisan-copilot-preview.vercel.app"
+
         r_health = client.get("/health")
         assert r_health.status_code == 200
         h = r_health.json()

@@ -45,6 +45,7 @@ origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins or ["*"],
+    allow_origin_regex=settings.cors_origin_regex or None,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -58,6 +59,16 @@ class NotesExtractRequest(BaseModel):
 class ChatRequest(BaseModel):
     message: str
     session_id: str = "default"
+
+
+@app.get("/")
+def root() -> dict[str, Any]:
+    return {
+        "service": "Artisan-Copilot API",
+        "status": "ok",
+        "docs": "/docs",
+        "health": "/health",
+    }
 
 
 @app.get("/health")
