@@ -9,6 +9,8 @@ Fonctions principales :
 from __future__ import annotations
 
 import json
+import logging
+import os
 import re
 from typing import Any
 
@@ -27,6 +29,8 @@ from app.contracts import (
     QuoteCalculationRequest,
     QuoteLineInput,
 )
+
+logger = logging.getLogger(__name__)
 
 
 INJECTION_PATTERNS = [
@@ -145,8 +149,8 @@ def extract_notes_structured(notes: str, graph: KnowledgeGraphProvider) -> dict[
             parsed["sanitized_injections"] = stripped
             parsed["extraction_mode"] = "gemini-structured"
             return parsed
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.warning("Gemini extraction fallback: %s", exc)
 
     fallback["extraction_mode"] = "deterministic-fallback"
     return fallback
@@ -287,6 +291,7 @@ async def run_copilot_chat(
     if not settings.google_api_key:
         return _fallback_chat(message, repo, graph)
 
+    os.environ.setdefault("GOOGLE_API_KEY", settings.google_api_key)
     tools, trace = build_adk_tools_and_trace(repo, graph, engine)
     agent = LlmAgent(
         name="artisan_copilot_agent",
@@ -328,7 +333,7 @@ async def run_copilot_chat(
                 "tools_called": list(dict.fromkeys(trace["tools_called"])),
                 "mode": "google-adk",
             }
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.warning("Google ADK chat fallback: %s", exc)
 
     return _fallback_chat(message, repo, graph)

@@ -38,6 +38,7 @@ jobs:
       - name: Build static bundle for GitHub Pages
         env:
           VITE_BASE_PATH: /Artisan-Copilot/
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
         run: npm run build
 
       - name: Configure GitHub Pages
