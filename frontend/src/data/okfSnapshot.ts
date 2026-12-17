@@ -50,7 +50,8 @@ export interface KpiSummary {
   pose_chantiers_depasses: number
   marge_moyenne_reelle_pct: number
   alertes_actives: number
-  monthly_series: { month: string; signe_ht: number; facture_ht: number }[]
+  data_source?: "sql" | "demo"
+  monthly_series: { month: string; signe_ht: number; facture_ht: number; previsionnel_ht?: number }[]
 }
 
 export interface AlertItem {
@@ -367,7 +368,7 @@ export const SNAPSHOT_ALERTS: AlertItem[] = [
   },
 ]
 
-export const SNAPSHOT_QUOTES = [
+export const SNAPSHOT_QUOTES: { id: number; quote_number: string; quote_date: string; client_name: string; city: string; object_summary: string; total_ht: number; total_ttc: number | null; tva_rate: number | null; gross_margin_pct: number | null; status: string }[] = [
   {
     id: 1,
     quote_number: 'DEV-2026-0041',
@@ -422,7 +423,7 @@ export const SNAPSHOT_QUOTES = [
   },
 ]
 
-export const SNAPSHOT_INSTALLATIONS = [
+export const SNAPSHOT_INSTALLATIONS: { id: number; week: string; day_of_week: string; team: string; client_name: string; city: string; work_item: string; planned_hours: number; actual_hours: number | null; overrun_hours: number | null; note: string }[] = [
   {
     id: 1,
     week: 'S24',

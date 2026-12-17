@@ -70,10 +70,10 @@ export function QuotesPage({ quotes }: QuotesPageProps) {
                     {q.total_ht.toLocaleString('fr-FR')} €
                   </td>
                   <td className="whitespace-nowrap px-5 py-3.5 text-right font-mono text-xs text-muted">
-                    {q.tva_rate === null ? 'Mixte 5,5/20 %' : `${q.tva_rate.toFixed(1).replace('.', ',')} %`}
+                    {q.tva_rate === null ? 'À vérifier' : `${q.tva_rate.toFixed(1).replace('.', ',')} %`}
                   </td>
                   <td className="whitespace-nowrap px-5 py-3.5 text-right font-mono text-xs font-semibold text-ink">
-                    {q.gross_margin_pct.toFixed(1).replace('.', ',')} %
+                    {q.gross_margin_pct === null ? 'Non disponible' : q.gross_margin_pct.toFixed(1).replace('.', ',') + ' %'}
                   </td>
                   <td className="whitespace-nowrap px-5 py-3.5">
                     <span

@@ -67,12 +67,12 @@ export function SitesPage({ installations }: SitesPageProps) {
                   <td className="whitespace-nowrap px-5 py-3.5 text-right">
                     <span
                       className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold ${
-                        inst.overrun_hours > 0
+                        (inst.overrun_hours ?? 0) > 0
                           ? 'bg-amber-50 text-amber-800'
                           : 'bg-emerald-50 text-emerald-700'
                       }`}
                     >
-                      {inst.overrun_hours > 0 ? `+${inst.overrun_hours} h` : 'Conforme'}
+                      {inst.overrun_hours === null ? 'Non clôturé' : inst.overrun_hours > 0 ? `+${inst.overrun_hours} h` : 'Conforme'}
                     </span>
                   </td>
                 </tr>

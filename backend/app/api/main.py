@@ -1,7 +1,7 @@
 """API FastAPI documentée (Issue #5 — Théophane).
 
 L'API consomme uniquement les 3 contrats dans `app/contracts.py` :
-- `data_repo` (`DataRepository` — socle prêt, puis implémentation SQL complète de Linda #2)
+- `data_repo` (`DataRepository` — SQL du kit, fallback démonstration explicite (#2))
 - `graph_provider` (`KnowledgeGraphProvider` — socle OKF prêt, puis Neo4j/Cypher de Harald #3)
 - `pricing_engine` (`PricingEngine` — socle prêt, puis règles pièges de Harald #4)
 """
@@ -19,11 +19,11 @@ from app.agent.adk_agent import extract_notes_structured, run_copilot_chat
 from app.config import settings
 from app.contracts import QuoteCalculationRequest
 from app.engine.pricing import StarterPricingEngine
-from app.etl.ingest import StarterDataRepository
+from app.etl.ingest import create_data_repository
 from app.graph.neo4j_provider import Neo4jKnowledgeGraphProvider
 
 
-data_repo = StarterDataRepository()
+data_repo = create_data_repository()
 graph_provider = Neo4jKnowledgeGraphProvider()
 pricing_engine = StarterPricingEngine()
 

@@ -64,7 +64,7 @@ export async function loadDashboard(): Promise<{
     fetchJson<AlertItem[]>('/api/alerts'),
   ])
   if (kpiRes && alertRes) {
-    return { kpis: kpiRes.data, alerts: alertRes.data, mode: 'api' }
+    return { kpis: kpiRes.data, alerts: alertRes.data, mode: kpiRes.data.data_source === 'sql' ? 'api' : 'demo' }
   }
   return { kpis: SNAPSHOT_KPIS, alerts: SNAPSHOT_ALERTS, mode: 'demo' }
 }
