@@ -15,6 +15,7 @@ class MonthlyPoint(BaseModel):
     month: str
     signe_ht: float
     facture_ht: float
+    previsionnel_ht: float = 0.0
 
 
 class KpiSummary(BaseModel):
@@ -31,6 +32,7 @@ class KpiSummary(BaseModel):
     pose_chantiers_depasses: int
     marge_moyenne_reelle_pct: float
     alertes_actives: int
+    data_source: str = "demo"
     monthly_series: list[MonthlyPoint] = Field(default_factory=list)
 
 

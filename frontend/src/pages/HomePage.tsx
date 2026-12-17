@@ -32,6 +32,7 @@ const CATEGORY_BADGES: Record<string, string> = {
   'Marges & Factures': 'bg-amber-50 text-amber-800 border-amber-200',
   Fournisseurs: 'bg-sky-50 text-sky-700 border-sky-200',
   'Chantiers & Poses': 'bg-orange-50 text-orange-800 border-orange-200',
+  Devis: 'bg-stone-100 text-stone-700 border-stone-200',
   Comptabilité: 'bg-stone-100 text-stone-700 border-stone-200',
 }
 
@@ -44,6 +45,7 @@ export function HomePage({ kpis, alerts, onNavigate }: HomePageProps) {
   const [asking, setAsking] = useState(false)
   const [chatResult, setChatResult] = useState<ChatResponse | null>(null)
   const [showProof, setShowProof] = useState(false)
+  const [showForecast, setShowForecast] = useState(false)
   const [selectedCategory, setSelectedCategory] = useState<string>('Toutes')
 
   async function handleAsk(promptText?: string) {
@@ -73,7 +75,7 @@ export function HomePage({ kpis, alerts, onNavigate }: HomePageProps) {
 
   const maxChartVal = Math.max(
     1,
-    ...kpis.monthly_series.flatMap((m) => [m.signe_ht, m.facture_ht]),
+    ...kpis.monthly_series.flatMap((m) => [m.signe_ht, m.facture_ht, showForecast ? (m.previsionnel_ht ?? 0) : 0]),
   )
 
   return (
@@ -86,6 +88,7 @@ export function HomePage({ kpis, alerts, onNavigate }: HomePageProps) {
           </h1>
           <p className="mt-0.5 text-sm text-muted">
             Les Ateliers Michel · {alerts.length} points demandent votre attention aujourd&apos;hui
+            {' · '}{kpis.data_source === 'sql' ? 'Données SQL du kit' : 'Données de démonstration'}
           </p>
         </div>
 
@@ -265,7 +268,7 @@ export function HomePage({ kpis, alerts, onNavigate }: HomePageProps) {
 
         <div className="rounded-xl border border-hairline bg-white p-5">
           <div className="flex items-center justify-between text-xs font-medium text-muted">
-            <span>Marge moyenne réelle</span>
+            <span>Marge produit estimée</span>
             <span className="rounded-md bg-canvas p-1.5 text-brand">
               <TrendingUp className="h-4 w-4" />
             </span>
@@ -274,7 +277,7 @@ export function HomePage({ kpis, alerts, onNavigate }: HomePageProps) {
             {kpis.marge_moyenne_reelle_pct.toFixed(1).replace('.', ',')} %
           </div>
           <p className="mt-1.5 text-xs text-amber-700">
-            Objectif atelier 38,0 % · tarifs à actualiser
+            Moyenne des marges sur lignes facturées rapprochées
           </p>
         </div>
       </section>
@@ -283,12 +286,12 @@ export function HomePage({ kpis, alerts, onNavigate }: HomePageProps) {
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Monthly Chart */}
         <div className="rounded-xl border border-hairline bg-white p-5 lg:col-span-6">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="font-heading text-base font-bold text-ink">
                 Chiffre d&apos;affaires signé vs facturé
               </h2>
-              <p className="text-xs text-muted">Suivi mensuel HT (S1 2026)</p>
+              <p className="text-xs text-muted">Suivi mensuel HT (2026) · dates des devis et écritures</p>
             </div>
             <div className="flex items-center gap-4 text-xs text-muted">
               <span className="inline-flex items-center gap-1.5">
@@ -302,28 +305,39 @@ export function HomePage({ kpis, alerts, onNavigate }: HomePageProps) {
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-6 items-end gap-3 pt-4" style={{ height: 220 }}>
+          <label className="mt-4 flex items-center gap-2 text-xs font-medium text-ink">
+            <input type="checkbox" checked={showForecast} disabled={kpis.data_source !== 'sql'}
+              onChange={(e) => setShowForecast(e.target.checked)} />
+            Afficher le prévisionnel (devis en attente, non garanti)
+          </label>
+          {showForecast && <p className="mt-2 text-xs text-muted">Vert : montant potentiel HT des devis non signés, par mois d’émission.</p>}
+          <div className="mt-4 overflow-x-auto">
+            <div className="flex items-end gap-2 pt-4" style={{ height: 220, minWidth: kpis.monthly_series.length * 38 }}>
             {kpis.monthly_series.map((m) => {
               const hSigne = Math.round((m.signe_ht / maxChartVal) * 160)
               const hFact = Math.round((m.facture_ht / maxChartVal) * 160)
               return (
-                <div key={m.month} className="flex flex-col items-center gap-2">
+                <div key={m.month} className="flex flex-1 flex-col items-center gap-2">
                   <div className="flex items-end gap-1.5">
                     <div
                       title={`Signé ${m.month} : ${formatEur(m.signe_ht)}`}
-                      style={{ height: Math.max(12, hSigne) }}
-                      className="w-4 rounded-t bg-sidebar transition-all hover:opacity-85 sm:w-5"
+                      style={{ height: Math.max(0, hSigne) }}
+                      className="w-2.5 rounded-t bg-sidebar transition-all hover:opacity-85"
                     />
                     <div
                       title={`Facturé ${m.month} : ${formatEur(m.facture_ht)}`}
-                      style={{ height: Math.max(12, hFact) }}
-                      className="w-4 rounded-t bg-brand transition-all hover:opacity-85 sm:w-5"
+                      style={{ height: Math.max(0, hFact) }}
+                      className="w-2.5 rounded-t bg-brand transition-all hover:opacity-85"
                     />
+                    {showForecast && <div title={`Prévisionnel ${m.month} : ${formatEur(m.previsionnel_ht ?? 0)}`}
+                      style={{height: Math.round(((m.previsionnel_ht ?? 0) / maxChartVal) * 160)}}
+                      className="w-2.5 rounded-t bg-emerald-500" />}
                   </div>
-                  <span className="text-[11px] font-medium text-muted">{m.month.slice(0, 4)}</span>
+                  <span className="text-[11px] font-medium text-muted">{m.month.slice(0, 3)}</span>
                 </div>
               )
             })}
+            </div>
           </div>
         </div>
 
@@ -357,7 +371,7 @@ export function HomePage({ kpis, alerts, onNavigate }: HomePageProps) {
             </div>
           </div>
 
-          <div className="mt-4 divide-y divide-hairline">
+          <div className="mt-4 max-h-[550px] overflow-y-auto divide-y divide-hairline">
             {visibleAlerts.map((alert) => {
               const badgeCls =
                 CATEGORY_BADGES[alert.category] ?? 'bg-stone-100 text-stone-700 border-stone-200'
@@ -382,14 +396,15 @@ export function HomePage({ kpis, alerts, onNavigate }: HomePageProps) {
                     </span>
                     <p className="text-sm font-semibold text-ink">{alert.title}</p>
                     <p className="text-xs text-muted">{alert.detail}</p>
+                    <p className="text-[11px] text-muted">Source : {alert.source_ref} {alert.metric_value ? `· ${alert.metric_value}` : ""}</p>
                   </div>
-                  <button
+                  {alert.category !== "Comptabilité" && <button
                     type="button"
                     onClick={() => onNavigate(targetTab)}
                     className="shrink-0 rounded-lg border border-hairline bg-white px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-brand hover:text-brand"
                   >
-                    Vérifier
-                  </button>
+                    {targetTab === "invoices" ? "Voir factures" : targetTab === "sites" ? "Voir poses" : targetTab === "rules" ? "Voir accords" : "Voir devis"}
+                  </button>}
                 </div>
               )
             })}

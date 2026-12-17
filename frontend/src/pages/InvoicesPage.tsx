@@ -62,7 +62,7 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
                             : 'bg-amber-50 text-amber-800'
                         }`}
                       >
-                        Écart +{inv.max_drift_pct.toFixed(1).replace('.', ',')} %
+                        Écart {inv.max_drift_pct > 0 ? '+' : ''}{inv.max_drift_pct.toFixed(1).replace('.', ',')} %
                       </span>
                     </div>
                   </button>
@@ -117,7 +117,7 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-semibold text-ink">{ln.designation}</span>
                       <span className="font-mono text-xs font-semibold text-red-700">
-                        +{ln.drift_pct.toFixed(1).replace('.', ',')} %
+                        {ln.drift_pct > 0 ? '+' : ''}{ln.drift_pct.toFixed(1).replace('.', ',')} %
                       </span>
                     </div>
                     <div className="mt-2 grid grid-cols-2 gap-2 text-xs">

@@ -40,7 +40,7 @@ def test_api_health_okf_graph_and_kpis():
 
         r_kpi = client.get("/api/dashboard/kpis")
         assert r_kpi.status_code == 200
-        assert r_kpi.json()["devis_total"] == 98
+        assert r_kpi.json()["devis_total"] == (95 if r_kpi.json()["data_source"] == "sql" else 98)
 
         r_alerts = client.get("/api/alerts")
         assert r_alerts.status_code == 200
