@@ -525,3 +525,332 @@ export async function loadInvoices(): Promise<InvoiceItem[]> {
   const res = await fetchJson<InvoiceItem[]>('/api/invoices')
   return res ? res.data : SNAPSHOT_INVOICES
 }
+
+export async function loadCypherSeed(): Promise<string> {
+  if (!CAN_CALL_BACKEND) return generateSnapshotCypher()
+  try {
+    const r = await fetch(apiUrl('/api/graph/cypher'))
+    if (r.ok) return await r.text()
+  } catch {
+    // ignore
+  }
+  return generateSnapshotCypher()
+}
+
+export interface OkfMutationResponse {
+  ok: boolean
+  message: string
+  okf?: {
+    products: OkfProduct[]
+    rules: OkfRule[]
+    agreements: OkfAgreement[]
+  }
+}
+
+export async function saveOkfRule(rule: OkfRule, isNew = false): Promise<OkfMutationResponse> {
+  const path = isNew ? '/api/okf/rules' : `/api/okf/rules/${encodeURIComponent(rule.id)}`
+  const res = await fetchJson<{ saved_file: string; okf: OkfMutationResponse['okf'] }>(path, {
+    method: isNew ? 'POST' : 'PUT',
+    body: JSON.stringify(rule),
+  })
+  if (res) {
+    return {
+      ok: true,
+      message: `Règle ${rule.id} enregistrée (${res.data.saved_file}) et appliquée au graphe.`,
+      okf: res.data.okf,
+    }
+  }
+  return { ok: false, message: 'API indisponible : impossible de sauvegarder la fiche OKF sur le serveur.' }
+}
+
+export async function saveOkfAgreement(
+  agreement: OkfAgreement,
+  isNew = false,
+): Promise<OkfMutationResponse> {
+  const path = isNew
+    ? '/api/okf/agreements'
+    : `/api/okf/agreements/${encodeURIComponent(agreement.id)}`
+  const res = await fetchJson<{ saved_file: string; okf: OkfMutationResponse['okf'] }>(path, {
+    method: isNew ? 'POST' : 'PUT',
+    body: JSON.stringify(agreement),
+  })
+  if (res) {
+    return {
+      ok: true,
+      message: `Accord ${agreement.supplier} mis à jour (${res.data.saved_file}) et rechargé dans le graphe.`,
+      okf: res.data.okf,
+    }
+  }
+  return { ok: false, message: 'API indisponible : impossible de sauvegarder cet accord fournisseur.' }
+}
+
+export async function saveOkfProduct(
+  product: OkfProduct,
+  isNew = false,
+): Promise<OkfMutationResponse> {
+  const path = isNew ? '/api/okf/products' : `/api/okf/products/${encodeURIComponent(product.id)}`
+  const res = await fetchJson<{ saved_file: string; okf: OkfMutationResponse['okf'] }>(path, {
+    method: isNew ? 'POST' : 'PUT',
+    body: JSON.stringify(product),
+  })
+  if (res) {
+    return {
+      ok: true,
+      message: `Produit ${product.id} enregistré (${res.data.saved_file}) et rechargé dans le catalogue.`,
+      okf: res.data.okf,
+    }
+  }
+  return { ok: false, message: 'API indisponible : impossible de sauvegarder ce produit catalogue.' }
+}
+
+export async function reloadOkfGraph(): Promise<OkfMutationResponse> {
+  const res = await fetchJson<{ reloaded: boolean; okf: OkfMutationResponse['okf'] }>('/api/okf/reload', {
+    method: 'POST',
+  })
+  if (res) {
+    return { ok: true, message: 'Graphe OKF / Neo4j rechargé.', okf: res.data.okf }
+  }
+  return { ok: false, message: 'API indisponible pour le rechargement du graphe.' }
+}
+
+export interface SecretStatus {
+  configured: boolean
+  masked: string
+}
+
+export interface RuntimeSettingsSnapshot {
+  airtable_api_key: SecretStatus
+  airtable_base_id: string
+  airtable_quotes_table: string
+  airtable_lines_table: string
+  google_api_key: SecretStatus
+  gemini_model: string
+  neo4j_uri: string
+  neo4j_user: string
+  neo4j_password: SecretStatus
+  pricing: {
+    margin_target_pct: number
+    free_travel_max_min: number
+    vehicle_cost_per_km: number
+    installer_travel_day_eur: number
+    meal_eur_per_hour_person: number
+    hours_per_day_person: number
+    acompte_rate_pct: number
+  }
+  status: {
+    adk_live: boolean
+    graph_backend: string
+    airtable_live: boolean
+    data_source: string
+  }
+}
+
+export interface RuntimeSettingsUpdatePayload {
+  airtable_api_key?: string
+  clear_airtable_api_key?: boolean
+  airtable_base_id?: string
+  airtable_quotes_table?: string
+  airtable_lines_table?: string
+  google_api_key?: string
+  clear_google_api_key?: boolean
+  gemini_model?: string
+  neo4j_uri?: string
+  neo4j_user?: string
+  neo4j_password?: string
+  clear_neo4j_password?: boolean
+  margin_target_pct?: number
+  free_travel_max_min?: number
+  vehicle_cost_per_km?: number
+  installer_travel_day_eur?: number
+  meal_eur_per_hour_person?: number
+  hours_per_day_person?: number
+  acompte_rate_pct?: number
+}
+
+const DEFAULT_SETTINGS_SNAPSHOT: RuntimeSettingsSnapshot = {
+  airtable_api_key: { configured: false, masked: '' },
+  airtable_base_id: 'appfA4pg9xg4kCVTH',
+  airtable_quotes_table: 'Devis Copilote',
+  airtable_lines_table: 'Lignes de devis',
+  google_api_key: { configured: false, masked: '' },
+  gemini_model: 'gemini-3.1-flash-lite',
+  neo4j_uri: 'bolt://localhost:7867'.replace('7867', '7687'),
+  neo4j_user: 'neo4j',
+  neo4j_password: { configured: false, masked: '' },
+  pricing: {
+    margin_target_pct: 38.0,
+    free_travel_max_min: 45,
+    vehicle_cost_per_km: 0.65,
+    installer_travel_day_eur: 12.5,
+    meal_eur_per_hour_person: 2.0,
+    hours_per_day_person: 7.0,
+    acompte_rate_pct: 30.0,
+  },
+  status: {
+    adk_live: false,
+    graph_backend: 'okf-markdown',
+    airtable_live: false,
+    data_source: 'demo',
+  },
+}
+
+export async function loadSettings(): Promise<{ settings: RuntimeSettingsSnapshot; mode: DataSourceMode }> {
+  const res = await fetchJson<RuntimeSettingsSnapshot>('/api/settings')
+  if (res) return { settings: res.data, mode: 'api' }
+  return { settings: DEFAULT_SETTINGS_SNAPSHOT, mode: 'demo' }
+}
+
+export async function updateSettings(
+  payload: RuntimeSettingsUpdatePayload,
+): Promise<{ ok: boolean; settings: RuntimeSettingsSnapshot }> {
+  const res = await fetchJson<RuntimeSettingsSnapshot>('/api/settings', {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  })
+  if (res) return { ok: true, settings: res.data }
+  return { ok: false, settings: DEFAULT_SETTINGS_SNAPSHOT }
+}
+
+export async function resetPricingSettings(): Promise<{ ok: boolean; settings: RuntimeSettingsSnapshot }> {
+  const res = await fetchJson<RuntimeSettingsSnapshot>('/api/settings/reset-pricing', {
+    method: 'POST',
+  })
+  if (res) return { ok: true, settings: res.data }
+  return { ok: false, settings: DEFAULT_SETTINGS_SNAPSHOT }
+}
+
+export interface AirtableTestResult {
+  connected: boolean
+  mode: 'live' | 'dry_run' | 'error'
+  message: string
+  base_id: string
+  bases: { id: string; name: string; permission_level: string }[]
+  tables: { id: string; name: string; fields_count: number }[]
+  has_quotes_table: boolean
+  has_lines_table: boolean
+  records_readable?: boolean
+}
+
+export interface AirtableBootstrapResult {
+  ready: boolean
+  mode: 'live' | 'dry_run' | 'error'
+  message: string
+  base_id: string
+  created: string[]
+  existing: string[]
+}
+
+export interface AirtableSyncResult {
+  synced: boolean
+  dry_run: boolean
+  base_id: string
+  table?: string
+  record_id?: string
+  lines_synced?: number
+  airtable_url?: string
+  message: string
+  payload_preview?: {
+    devis: Record<string, unknown>
+    lignes: Record<string, unknown>[]
+  }
+}
+
+export async function testAirtableConnection(
+  apiKey?: string,
+  baseId?: string,
+): Promise<AirtableTestResult> {
+  const res = await fetchJson<AirtableTestResult>('/api/integrations/airtable/test', {
+    method: 'POST',
+    body: JSON.stringify({ api_key: apiKey || undefined, base_id: baseId || undefined }),
+  })
+  if (res) return res.data
+  return {
+    connected: false,
+    mode: 'dry_run',
+    message: 'Backend hors ligne : vérifiez que le serveur API est démarré.',
+    base_id: baseId || '',
+    bases: [],
+    tables: [],
+    has_quotes_table: false,
+    has_lines_table: false,
+  }
+}
+
+export async function bootstrapAirtableTables(
+  apiKey?: string,
+  baseId?: string,
+  quotesTable?: string,
+  linesTable?: string,
+): Promise<AirtableBootstrapResult> {
+  const res = await fetchJson<AirtableBootstrapResult>('/api/integrations/airtable/bootstrap', {
+    method: 'POST',
+    body: JSON.stringify({
+      api_key: apiKey || undefined,
+      base_id: baseId || undefined,
+      quotes_table: quotesTable || undefined,
+      lines_table: linesTable || undefined,
+    }),
+  })
+  if (res) return res.data
+  return {
+    ready: false,
+    mode: 'error',
+    message: 'Backend hors ligne : impossible de contacter Airtable.',
+    base_id: baseId || '',
+    created: [],
+    existing: [],
+  }
+}
+
+export async function syncQuoteToAirtable(payload: {
+  quote_number?: string
+  client_name: string
+  city: string
+  human_validated?: boolean
+  supplies_ht: number
+  labor_ht: number
+  total_ht: number
+  total_ttc: number
+  gross_margin_eur: number
+  gross_margin_pct: number
+  alerts?: string[]
+  blocking_alerts?: string[]
+  lines: {
+    ref_product: string | null
+    designation: string
+    supplier: string
+    quantity: number
+    line_sale_ht: number
+    tva_rate: number
+    rule_code: string
+  }[]
+}): Promise<AirtableSyncResult> {
+  const res = await fetchJson<AirtableSyncResult>('/api/integrations/airtable/sync-quote', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+  if (res) return res.data
+  return {
+    synced: false,
+    dry_run: true,
+    base_id: DEFAULT_SETTINGS_SNAPSHOT.airtable_base_id,
+    message: 'Aperçu local dry-run (backend hors ligne) : payload prêt à synchroniser.',
+    payload_preview: {
+      devis: {
+        Client: payload.client_name,
+        Ville: payload.city,
+        'Total HT': payload.total_ht,
+        'Total TTC': payload.total_ttc,
+        'Marge brute €': payload.gross_margin_eur,
+      },
+      lignes: payload.lines.map((l) => ({
+        Référence: l.ref_product || 'SUR-MESURE',
+        Désignation: l.designation,
+        Quantité: l.quantity,
+        'Total HT': l.line_sale_ht,
+        'TVA %': l.tva_rate,
+      })),
+    },
+  }
+}
+

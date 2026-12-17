@@ -116,11 +116,15 @@ def _deterministic_extract_notes(clean_notes: str) -> dict[str, Any]:
 
 
 def extract_notes_structured(notes: str, graph: KnowledgeGraphProvider) -> dict[str, Any]:
+    from app.services.runtime_config import runtime_config
+
     clean_notes, stripped = sanitize_field_notes(notes)
     fallback = _deterministic_extract_notes(clean_notes)
     fallback["sanitized_injections"] = stripped
 
-    if not settings.google_api_key:
+    api_key = runtime_config.effective_google_api_key()
+    model_name = runtime_config.effective_gemini_model()
+    if not api_key:
         fallback["extraction_mode"] = "deterministic"
         return fallback
 
@@ -138,9 +142,9 @@ def extract_notes_structured(notes: str, graph: KnowledgeGraphProvider) -> dict[
         '"uncertainties": [str]}'
     )
     try:
-        client = genai.Client(api_key=settings.google_api_key)
+        client = genai.Client(api_key=api_key)
         resp = client.models.generate_content(
-            model=settings.gemini_model,
+            model=model_name,
             contents=prompt,
             config=types.GenerateContentConfig(temperature=0.0, response_mime_type="application/json"),
         )
@@ -288,14 +292,18 @@ async def run_copilot_chat(
     graph: KnowledgeGraphProvider,
     engine: PricingEngine,
 ) -> dict[str, Any]:
-    if not settings.google_api_key:
+    from app.services.runtime_config import runtime_config
+
+    api_key = runtime_config.effective_google_api_key()
+    model_name = runtime_config.effective_gemini_model()
+    if not api_key:
         return _fallback_chat(message, repo, graph)
 
-    os.environ.setdefault("GOOGLE_API_KEY", settings.google_api_key)
+    os.environ["GOOGLE_API_KEY"] = api_key
     tools, trace = build_adk_tools_and_trace(repo, graph, engine)
     agent = LlmAgent(
         name="artisan_copilot_agent",
-        model=settings.gemini_model,
+        model=model_name,
         description="Copilote métier des Ateliers Michel (menuiserie RGE, devis, accords, poses).",
         instruction=(
             "Tu es le copilote de gestion de Bruno aux Ateliers Michel (menuiserie RGE, Le Lion-d'Angers). "

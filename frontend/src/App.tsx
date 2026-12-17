@@ -11,8 +11,12 @@ import {
   OKF_PRODUCTS,
   OKF_RULES,
   generateSnapshotCypher,
+  type OkfAgreement,
+  type OkfProduct,
+  type OkfRule,
 } from './data/okfSnapshot'
 import {
+  loadCypherSeed,
   loadDashboard,
   loadInstallations,
   loadInvoices,
@@ -25,6 +29,7 @@ import { QuotesPage } from './pages/QuotesPage'
 import { SitesPage } from './pages/SitesPage'
 import { InvoicesPage } from './pages/InvoicesPage'
 import { RulesPage } from './pages/RulesPage'
+import { SettingsPage } from './pages/SettingsPage'
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('home')
@@ -56,6 +61,18 @@ export default function App() {
     setQuotesView('atelier')
     setQuotesLaunchKey((k) => k + 1)
     setActiveTab('quotes')
+  }
+
+  async function handleOkfUpdated(next: {
+    products: OkfProduct[]
+    rules: OkfRule[]
+    agreements: OkfAgreement[]
+  }) {
+    setOkfProducts(next.products)
+    setOkfRules(next.rules)
+    setOkfAgreements(next.agreements)
+    const freshCypher = await loadCypherSeed()
+    setCypher(freshCypher)
   }
 
   useEffect(() => {
@@ -122,6 +139,7 @@ export default function App() {
               products={okfProducts}
               initialView={quotesView}
               launchKey={quotesLaunchKey}
+              onNavigate={handleSelectTab}
             />
           )}
           {activeTab === 'sites' && <SitesPage installations={installations} />}
@@ -134,8 +152,10 @@ export default function App() {
               rules={okfRules}
               agreements={okfAgreements}
               cypher={cypher}
+              onOkfUpdated={handleOkfUpdated}
             />
           )}
+          {activeTab === 'settings' && <SettingsPage onNavigate={handleSelectTab} />}
         </main>
       </div>
     </div>

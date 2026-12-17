@@ -3,12 +3,13 @@ import {
   Hammer,
   Home,
   Receipt,
+  Settings,
   ShieldCheck,
   X,
 } from 'lucide-react'
 import type { DataSourceMode } from '../lib/api'
 
-export type NavTab = 'home' | 'quotes' | 'sites' | 'invoices' | 'rules'
+export type NavTab = 'home' | 'quotes' | 'sites' | 'invoices' | 'rules' | 'settings'
 
 interface SidebarProps {
   activeTab: NavTab
@@ -93,6 +94,27 @@ export function Sidebar({
               </button>
             )
           })}
+
+          <div className="my-3 border-t border-white/10 pt-3">
+            <button
+              id="nav-settings"
+              type="button"
+              onClick={() => {
+                onSelectTab('settings')
+                onCloseMobile()
+              }}
+              className={`flex w-full items-center gap-3 rounded-md border-l-2 px-3 py-2.5 text-left text-[13.5px] font-medium transition-colors ${
+                activeTab === 'settings'
+                  ? 'border-brand bg-white/10 text-white'
+                  : 'border-transparent text-[#B8B4AE] hover:bg-white/5 hover:text-white'
+              }`}
+            >
+              <Settings
+                className={`h-4 w-4 shrink-0 ${activeTab === 'settings' ? 'text-brand' : 'text-[#9C978F]'}`}
+              />
+              <span>Paramètres &amp; aide</span>
+            </button>
+          </div>
         </nav>
 
         <div className="border-t border-white/10 px-4 py-4 text-xs">
