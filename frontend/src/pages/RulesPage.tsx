@@ -50,19 +50,19 @@ export function RulesPage({ products, rules, agreements, cypher }: RulesPageProp
 
   return (
     <div className="mx-auto max-w-[1280px] space-y-6">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="font-heading text-2xl font-bold tracking-tight text-ink">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="font-editorial text-[28px] font-semibold leading-tight tracking-tight text-ink">
               Règles métier &amp; transparence des calculs
             </h1>
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
               <CheckCircle2 className="h-3.5 w-3.5" />
               {products.length + rules.length + agreements.length} fiches OKF actives
             </span>
           </div>
-          <p className="mt-0.5 text-sm text-muted">
-            Zone Harald (#3 Neo4j/Cypher &amp; #4 Moteur RGE/TVA) — simulation en direct sur le socle OKF
+          <p className="mt-1 text-sm text-muted">
+            Référentiel OKF &amp; graphe Neo4j · simulation en direct des seuils RGE, TVA et accords fournisseurs
           </p>
         </div>
 
@@ -95,7 +95,7 @@ export function RulesPage({ products, rules, agreements, cypher }: RulesPageProp
 
       {/* Interactive RGE / TVA Simulator */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-xl border border-hairline bg-white p-5 lg:col-span-5">
+        <div className="rounded-lg border border-hairline bg-white p-5 lg:col-span-5">
           <h2 className="font-heading text-base font-bold text-ink">
             Simulateur d&apos;éligibilité TVA &amp; RGE
           </h2>
@@ -149,7 +149,7 @@ export function RulesPage({ products, rules, agreements, cypher }: RulesPageProp
         </div>
 
         {/* Live Decision Output */}
-        <div className="rounded-xl border border-hairline bg-white p-5 lg:col-span-7">
+        <div className="rounded-lg border border-hairline bg-white p-5 lg:col-span-7">
           <div className="flex items-center justify-between">
             <h2 className="font-heading text-base font-bold text-ink">
               Chaîne de décision déterministe
@@ -157,7 +157,7 @@ export function RulesPage({ products, rules, agreements, cypher }: RulesPageProp
             {resolution && (
               <span
                 id="resolved-tva-badge"
-                className={`rounded-full px-3 py-1 font-mono text-xs font-semibold ${
+                className={`rounded-md px-3 py-1 font-mono text-xs font-semibold ${
                   resolution.rge_tva.tva_rate === 5.5
                     ? 'bg-emerald-50 text-emerald-700'
                     : resolution.rge_tva.tva_rate === 10
@@ -231,12 +231,12 @@ export function RulesPage({ products, rules, agreements, cypher }: RulesPageProp
       </section>
 
       {expertMode ? (
-        /* Mode Expert: Cypher Neo4j Seed ready for Harald #3 */
-        <section className="rounded-xl border border-hairline bg-white p-5">
+        /* Mode Expert: Cypher Neo4j Seed */
+        <section className="rounded-lg border border-hairline bg-white p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-heading text-base font-bold text-ink">
-                Requêtes Cypher MERGE prêtes pour Neo4j (Issue #3 · Harald)
+                Requêtes Cypher MERGE prêtes pour Neo4j
               </h2>
               <p className="text-xs text-muted">
                 Généré dynamiquement depuis les {products.length + rules.length + agreements.length} fiches Markdown + YAML de <code className="font-mono">data/okf/</code>
@@ -258,19 +258,21 @@ export function RulesPage({ products, rules, agreements, cypher }: RulesPageProp
       ) : (
         /* Vue Simple: OKF Rules & Supplier Agreements */
         <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="rounded-xl border border-hairline bg-white p-5 lg:col-span-8">
+          <div className="rounded-lg border border-hairline bg-white p-5 lg:col-span-8">
             <h2 className="font-heading text-base font-bold text-ink">
               Catalogue des {rules.length} règles fiscales &amp; RGE (OKF)
             </h2>
             <div className="mt-4 divide-y divide-hairline">
               {rules.map((r) => (
                 <div key={r.id} className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-sm font-semibold text-ink">
                       {r.id} · {r.category_rule}
                     </span>
-                    <span className="rounded-full bg-canvas px-2.5 py-0.5 font-mono text-xs font-semibold text-ink">
-                      TVA {r.tva_rate.toFixed(1).replace('.', ',')} %
+                    <span className="shrink-0 rounded-md bg-canvas px-2.5 py-0.5 font-mono text-xs font-semibold text-ink">
+                      {r.labor_surcharge_pct > 0
+                        ? `+${r.labor_surcharge_pct} % pose`
+                        : `TVA ${r.tva_rate.toFixed(1).replace('.', ',')} %`}
                     </span>
                   </div>
                   <p className="text-xs text-muted">{r.trigger_condition}</p>
@@ -280,7 +282,7 @@ export function RulesPage({ products, rules, agreements, cypher }: RulesPageProp
             </div>
           </div>
 
-          <div className="rounded-xl border border-hairline bg-white p-5 lg:col-span-4">
+          <div className="rounded-lg border border-hairline bg-white p-5 lg:col-span-4">
             <h2 className="font-heading text-base font-bold text-ink">
               Accords fournisseurs OKF ({agreements.length})
             </h2>
@@ -292,10 +294,10 @@ export function RulesPage({ products, rules, agreements, cypher }: RulesPageProp
                     a.active ? 'border-hairline bg-canvas' : 'border-red-200 bg-red-50/70'
                   }`}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-sm font-semibold text-ink">{a.supplier}</span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                      className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold ${
                         a.active ? 'bg-emerald-50 text-emerald-700' : 'bg-red-100 text-red-700'
                       }`}
                     >

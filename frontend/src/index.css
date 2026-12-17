@@ -6,14 +6,36 @@
   body {
     background-color: #faf9f6;
     color: #181817;
-    font-family: 'Open Sans', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4 {
-    font-family: 'Raleway', system-ui, sans-serif;
+  h1 {
+    font-family: 'Newsreader', Georgia, serif;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+
+  h2,
+  h3,
+  h4 {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.015em;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d6d1c7 transparent;
+}
+
+@media print {
+  body {
+    background-color: #ffffff;
+  }
 }

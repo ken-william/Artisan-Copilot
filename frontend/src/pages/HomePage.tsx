@@ -2,13 +2,14 @@ import { useState, type FormEvent } from 'react'
 import {
   AlertTriangle,
   BarChart3,
+  CheckCircle2,
   ChevronDown,
   ChevronUp,
   Clock,
+  Compass,
   FileText,
   Plus,
   Search,
-  Sparkles,
   TrendingUp,
 } from 'lucide-react'
 import { askCopilot, type ChatResponse } from '../lib/api'
@@ -35,6 +36,21 @@ const CATEGORY_BADGES: Record<string, string> = {
   'Chantiers & Poses': 'bg-orange-50 text-orange-800 border-orange-200',
   Devis: 'bg-stone-100 text-stone-700 border-stone-200',
   Comptabilité: 'bg-stone-100 text-stone-700 border-stone-200',
+}
+
+const SHORT_MONTHS: Record<string, string> = {
+  Janvier: 'Jan',
+  Février: 'Fév',
+  Mars: 'Mar',
+  Avril: 'Avr',
+  Mai: 'Mai',
+  Juin: 'Juin',
+  Juillet: 'Juil',
+  Août: 'Août',
+  Septembre: 'Sep',
+  Octobre: 'Oct',
+  Novembre: 'Nov',
+  Décembre: 'Déc',
 }
 
 function formatEur(val: number): string {
@@ -84,10 +100,10 @@ export function HomePage({ kpis, alerts, onNavigate, onNewQuote }: HomePageProps
       {/* Top Header */}
       <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="font-heading text-2xl font-bold tracking-tight text-ink">
+          <h1 className="font-editorial text-[28px] font-semibold leading-tight tracking-tight text-ink">
             Bonjour Bruno
           </h1>
-          <p className="mt-0.5 text-sm text-muted">
+          <p className="mt-1 text-sm text-muted">
             Les Ateliers Michel · {alerts.length} points demandent votre attention aujourd&apos;hui
             {' · '}{kpis.data_source === 'sql' ? 'Données SQL du kit' : 'Données de démonstration'}
           </p>
@@ -128,8 +144,8 @@ export function HomePage({ kpis, alerts, onNavigate, onNewQuote }: HomePageProps
 
       {/* Suggestion Chips */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1 text-xs font-medium text-muted">
-          <Sparkles className="h-3.5 w-3.5 text-brand" />
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted">
+          <Compass className="h-3.5 w-3.5 text-brand" />
           Questions fréquentes :
         </span>
         {QUICK_PROMPTS.map((p) => (
@@ -137,7 +153,7 @@ export function HomePage({ kpis, alerts, onNavigate, onNewQuote }: HomePageProps
             key={p}
             type="button"
             onClick={() => void handleAsk(p)}
-            className="rounded-full border border-hairline bg-white px-3 py-1 text-xs text-ink transition hover:border-brand/50 hover:bg-brand-soft"
+            className="rounded-md border border-hairline bg-white px-3 py-1 text-xs text-ink transition hover:border-brand/50 hover:bg-brand-soft"
           >
             {p}
           </button>
@@ -148,13 +164,13 @@ export function HomePage({ kpis, alerts, onNavigate, onNewQuote }: HomePageProps
       {chatResult && (
         <section
           id="copilot-answer-card"
-          className="rounded-xl border border-hairline bg-white p-5 shadow-sm"
+          className="rounded-lg border border-hairline bg-white p-5 shadow-sm"
         >
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-2">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand">
-                  <Sparkles className="h-3 w-3" />
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
                   Réponse vérifiée
                 </span>
                 <span className="text-xs text-muted">
@@ -212,18 +228,18 @@ export function HomePage({ kpis, alerts, onNavigate, onNewQuote }: HomePageProps
 
       {/* 4 KPI Cards */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-xl border border-hairline bg-white p-5">
+        <div className="rounded-lg border border-hairline bg-white p-5">
           <div className="flex items-center justify-between text-xs font-medium text-muted">
             <span>CA signé (2026)</span>
             <span className="rounded-md bg-canvas p-1.5 text-ink">
               <BarChart3 className="h-4 w-4" />
             </span>
           </div>
-          <div className="mt-3 flex items-baseline gap-2.5">
-            <span className="font-mono text-2xl font-semibold tracking-tight text-ink tabular-nums">
+          <div className="mt-3 flex flex-wrap items-baseline gap-2">
+            <span className="whitespace-nowrap font-mono text-[22px] font-semibold tracking-tight text-ink tabular-nums">
               {formatEur(kpis.ca_signe_ht)}
             </span>
-            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+            <span className="whitespace-nowrap rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
               {kpis.taux_signature_pct} % signés
             </span>
           </div>
@@ -232,14 +248,14 @@ export function HomePage({ kpis, alerts, onNavigate, onNewQuote }: HomePageProps
           </p>
         </div>
 
-        <div className="rounded-xl border border-hairline bg-white p-5">
+        <div className="rounded-lg border border-hairline bg-white p-5">
           <div className="flex items-center justify-between text-xs font-medium text-muted">
             <span>Devis en attente</span>
             <span className="rounded-md bg-canvas p-1.5 text-ink">
               <FileText className="h-4 w-4" />
             </span>
           </div>
-          <div className="mt-3 font-mono text-2xl font-semibold tracking-tight text-ink tabular-nums">
+          <div className="mt-3 font-mono text-[22px] font-semibold tracking-tight text-ink tabular-nums">
             {kpis.devis_en_attente}
           </div>
           <p className="mt-1.5 text-xs text-muted">
@@ -247,18 +263,18 @@ export function HomePage({ kpis, alerts, onNavigate, onNewQuote }: HomePageProps
           </p>
         </div>
 
-        <div className="rounded-xl border border-hairline bg-white p-5">
+        <div className="rounded-lg border border-hairline bg-white p-5">
           <div className="flex items-center justify-between text-xs font-medium text-muted">
             <span>Heures de pose</span>
             <span className="rounded-md bg-canvas p-1.5 text-amber-600">
               <Clock className="h-4 w-4" />
             </span>
           </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="font-mono text-2xl font-semibold tracking-tight text-ink tabular-nums">
+          <div className="mt-3 flex flex-wrap items-baseline gap-2">
+            <span className="whitespace-nowrap font-mono text-[22px] font-semibold tracking-tight text-ink tabular-nums">
               +{kpis.pose_depassement_heures} h
             </span>
-            <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+            <span className="whitespace-nowrap rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
               +{kpis.pose_chantiers_depasses} chantiers
             </span>
           </div>
@@ -267,14 +283,14 @@ export function HomePage({ kpis, alerts, onNavigate, onNewQuote }: HomePageProps
           </p>
         </div>
 
-        <div className="rounded-xl border border-hairline bg-white p-5">
+        <div className="rounded-lg border border-hairline bg-white p-5">
           <div className="flex items-center justify-between text-xs font-medium text-muted">
             <span>Marge produit estimée</span>
             <span className="rounded-md bg-canvas p-1.5 text-brand">
               <TrendingUp className="h-4 w-4" />
             </span>
           </div>
-          <div className="mt-3 font-mono text-2xl font-semibold tracking-tight text-ink tabular-nums">
+          <div className="mt-3 font-mono text-[22px] font-semibold tracking-tight text-ink tabular-nums">
             {kpis.marge_moyenne_reelle_pct.toFixed(1).replace('.', ',')} %
           </div>
           <p className="mt-1.5 text-xs text-amber-700">
@@ -286,7 +302,7 @@ export function HomePage({ kpis, alerts, onNavigate, onNewQuote }: HomePageProps
       {/* Main Split: Chart + Alerts */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Monthly Chart */}
-        <div className="rounded-xl border border-hairline bg-white p-5 lg:col-span-6">
+        <div className="rounded-lg border border-hairline bg-white p-5 lg:col-span-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="font-heading text-base font-bold text-ink">
@@ -308,7 +324,7 @@ export function HomePage({ kpis, alerts, onNavigate, onNewQuote }: HomePageProps
 
           <label className="mt-4 flex items-center gap-2 text-xs font-medium text-ink">
             <input type="checkbox" checked={showForecast} disabled={kpis.data_source !== 'sql'}
-              onChange={(e) => setShowForecast(e.target.checked)} />
+              onChange={(e) => setShowForecast(e.target.checked)} className="accent-brand" />
             Afficher le prévisionnel (devis en attente, non garanti)
           </label>
           {showForecast && <p className="mt-2 text-xs text-muted">Vert : montant potentiel HT des devis non signés, par mois d’émission.</p>}
@@ -334,7 +350,9 @@ export function HomePage({ kpis, alerts, onNavigate, onNewQuote }: HomePageProps
                       style={{height: Math.round(((m.previsionnel_ht ?? 0) / maxChartVal) * 160)}}
                       className="w-2.5 rounded-t bg-emerald-500" />}
                   </div>
-                  <span className="text-[11px] font-medium text-muted">{m.month.slice(0, 3)}</span>
+                  <span className="text-[11px] font-medium text-muted">
+                    {SHORT_MONTHS[m.month] ?? m.month.slice(0, 4)}
+                  </span>
                 </div>
               )
             })}
@@ -343,14 +361,14 @@ export function HomePage({ kpis, alerts, onNavigate, onNewQuote }: HomePageProps
         </div>
 
         {/* Alerts Card */}
-        <div className="rounded-xl border border-hairline bg-white p-5 lg:col-span-6">
+        <div className="rounded-lg border border-hairline bg-white p-5 lg:col-span-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <AlertTriangle className="h-4 w-4 text-brand" />
               <h2 className="font-heading text-base font-bold text-ink">
                 À traiter aujourd&apos;hui
               </h2>
-              <span className="rounded-full bg-canvas px-2 py-0.5 text-xs font-semibold text-ink">
+              <span className="rounded-md bg-canvas px-2 py-0.5 text-xs font-semibold text-ink">
                 {visibleAlerts.length}
               </span>
             </div>
@@ -360,7 +378,7 @@ export function HomePage({ kpis, alerts, onNavigate, onNewQuote }: HomePageProps
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition ${
+                  className={`rounded-md px-2.5 py-0.5 text-[11px] font-medium transition ${
                     selectedCategory === cat
                       ? 'bg-sidebar text-white'
                       : 'bg-canvas text-muted hover:text-ink'
@@ -391,7 +409,7 @@ export function HomePage({ kpis, alerts, onNavigate, onNewQuote }: HomePageProps
                 >
                   <div className="space-y-1">
                     <span
-                      className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-semibold ${badgeCls}`}
+                      className={`inline-block rounded-md border px-2 py-0.5 text-[11px] font-semibold ${badgeCls}`}
                     >
                       {alert.category}
                     </span>
