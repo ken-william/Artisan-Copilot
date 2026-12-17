@@ -10,6 +10,15 @@ labor_surcharge_pct: 0.0
 mandatory_mention: Fourniture et pose de fenêtres certifiées RGE - Uw <= 1.3 W/m²K,
   Sw >= 0.3 - TVA 5,5% art. 278-0 bis A du CGI
 regulatory_source: CGI Art. 278-0 bis A / CITE-MaPrimeRénov 2026
+kind: eligibility
+perf_kind: Uw
+perf_op: <=
+perf_threshold: 1.3
+applies_to:
+- Fenêtres Alu
+- Fenêtres PVC
+- Fenêtres Bois
+min_building_age_years: 2
 ---
 
 # RGE-FEN-01 — Eligibilité RGE Fenêtres

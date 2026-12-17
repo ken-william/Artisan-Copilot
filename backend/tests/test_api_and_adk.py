@@ -26,13 +26,13 @@ def test_api_health_okf_graph_and_kpis():
         assert r_health.status_code == 200
         h = r_health.json()
         assert h["status"] == "ok"
-        assert h["okf_products"] == 8
-        assert h["okf_rules"] == 5
-        assert h["okf_agreements"] == 3
+        assert h["okf_products"] == 14
+        assert h["okf_rules"] == 9
+        assert h["okf_agreements"] == 5
 
         r_okf = client.get("/api/okf")
         assert r_okf.status_code == 200
-        assert len(r_okf.json()["products"]) == 8
+        assert len(r_okf.json()["products"]) == 14
 
         r_cypher = client.get("/api/graph/cypher")
         assert r_cypher.status_code == 200

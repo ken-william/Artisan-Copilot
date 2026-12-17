@@ -70,6 +70,15 @@ class OkfRule(BaseModel):
     mandatory_mention: str = ""
     regulatory_source: str = ""
     okf_file: str = ""
+    # Logique chiffrée lue par le graphe (Issue #3) : plus aucun seuil écrit en dur dans le code.
+    kind: str = ""  # eligibility | fallback | normal_rate | majoration
+    perf_kind: str = ""  # Uw | Ud | DeltaR
+    perf_op: str = ""  # "<=" ou ">" (le volet exige strictement > 0,22)
+    perf_threshold: float | None = None
+    applies_to: list[str] = Field(default_factory=list)  # catégories de produits concernées
+    min_building_age_years: int | None = None
+    trigger: str = ""  # majorations : depose_totale | etage_sans_ascenseur | hyper_centre
+    min_floor: int | None = None
 
 
 class OkfAgreement(BaseModel):
@@ -120,7 +129,10 @@ class QuoteCalculationRequest(BaseModel):
     depose_totale: bool = False
     etage: int = 0
     sans_ascenseur: bool = False
+    hyper_centre: bool = False
     nb_poseurs: int = 2
+    travel_minutes_override: int | None = None
+    travel_km_override: float | None = None
     lines: list[QuoteLineInput] = Field(default_factory=list)
 
 
@@ -132,6 +144,7 @@ class QuoteLineResult(BaseModel):
     quantity: int
     unit_sale_ht: float
     line_sale_ht: float
+    labor_ht: float = 0.0
     tva_rate: float
     rule_code: str
     proof_chain: str
@@ -158,6 +171,12 @@ class QuoteCalculationResponse(BaseModel):
     lines: list[QuoteLineResult] = Field(default_factory=list)
     alerts: list[str] = Field(default_factory=list)
     graph_proofs: list[str] = Field(default_factory=list)
+    # Ajouts de l'Issue #4 : garde-fou « aucun prix sans validation de Bruno » et détail du calcul.
+    meals_ht: float = 0.0
+    travel_minutes: int | None = None
+    labor_surcharge_pct: float = 0.0
+    blocking_alerts: list[str] = Field(default_factory=list)
+    requires_human_validation: bool = True
 
 
 class DataRepository(Protocol):
