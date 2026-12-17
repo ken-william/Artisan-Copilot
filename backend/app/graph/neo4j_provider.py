@@ -141,7 +141,7 @@ def _literal(value: Any) -> str:
 
 def render_cypher(statements: list[Statement]) -> str:
     """Texte Cypher lisible (paramètres remplacés par leurs valeurs) : export et affichage dans l'écran Règles."""
-    lines = ["// Graphe Artisan-Copilot généré depuis les fiches OKF (data/okf/) - Issue #3"]
+    lines = ["// Graphe Artisan-Copilot généré depuis les fiches OKF (data/okf/)"]
     lines += [c + ";" for c in CONSTRAINTS]
     for cypher, params in statements:
         lines.append(re.sub(r"\$(\w+)", lambda m: _literal(params[m.group(1)]), cypher) + ";")
@@ -366,16 +366,20 @@ class Neo4jKnowledgeGraphProvider(OkfGraphProvider):
         today: date | None = None,
         driver_factory: Callable[[str, tuple[str, str]], Any] | None = None,
     ):
+        from app.services.runtime_config import runtime_config
+
         super().__init__(okf_dir=okf_dir, today=today)
-        self.neo4j_uri = settings.neo4j_uri
-        self.neo4j_configured = bool(settings.neo4j_password)
+        self.neo4j_uri = runtime_config.effective_neo4j_uri()
+        self.neo4j_configured = bool(runtime_config.effective_neo4j_password())
         self._driver_factory = driver_factory
         self._driver: Any = None
         self.last_error: str | None = None
 
     # ----- connexion et chargement -----
     def _make_driver(self) -> Any:
-        auth = (settings.neo4j_user, settings.neo4j_password)
+        from app.services.runtime_config import runtime_config
+
+        auth = (runtime_config.effective_neo4j_user(), runtime_config.effective_neo4j_password())
         if self._driver_factory is not None:
             return self._driver_factory(self.neo4j_uri, auth)
         from neo4j import GraphDatabase  # import tardif : dépendance optionnelle
@@ -383,7 +387,11 @@ class Neo4jKnowledgeGraphProvider(OkfGraphProvider):
         return GraphDatabase.driver(self.neo4j_uri, auth=auth)
 
     def load(self) -> None:
+        from app.services.runtime_config import runtime_config
+
         super().load()
+        self.neo4j_uri = runtime_config.effective_neo4j_uri()
+        self.neo4j_configured = bool(runtime_config.effective_neo4j_password())
         self.backend = "okf-markdown"
         self._driver = None
         self.last_error = None

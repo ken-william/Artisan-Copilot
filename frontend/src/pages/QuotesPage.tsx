@@ -4,6 +4,8 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Copy,
+  Database,
+  ExternalLink,
   FileText,
   Plus,
   Printer,
@@ -13,10 +15,13 @@ import {
   ShieldCheck,
   Trash2,
 } from 'lucide-react'
+import type { NavTab } from '../components/Sidebar'
 import type { OkfProduct, QuoteItem } from '../data/okfSnapshot'
 import {
   calculatePredevis,
   extractPredevisNotes,
+  syncQuoteToAirtable,
+  type AirtableSyncResult,
   type QuoteCalculationResponse,
 } from '../lib/api'
 
@@ -25,6 +30,7 @@ interface QuotesPageProps {
   products: OkfProduct[]
   initialView?: 'atelier' | 'list'
   launchKey?: number
+  onNavigate?: (tab: NavTab) => void
 }
 
 interface EditableLine {
@@ -107,6 +113,7 @@ export function QuotesPage({
   products,
   initialView = 'list',
   launchKey = 0,
+  onNavigate,
 }: QuotesPageProps) {
   const [view, setView] = useState<'atelier' | 'list'>(initialView)
   const [rightTab, setRightTab] = useState<'summary' | 'preview' | 'rules'>('summary')
@@ -159,6 +166,8 @@ export function QuotesPage({
   const [calculating, setCalculating] = useState(false)
   const [brunoValidated, setBrunoValidated] = useState(false)
   const [copiedSummary, setCopiedSummary] = useState(false)
+  const [syncingAirtable, setSyncingAirtable] = useState(false)
+  const [airtableRes, setAirtableRes] = useState<AirtableSyncResult | null>(null)
 
   // Dossiers devis list filters
   const [searchQuery, setSearchQuery] = useState('')
@@ -352,6 +361,39 @@ export function QuotesPage({
       setTimeout(() => setCopiedSummary(false), 1800)
     } catch {
       // ignore clipboard errors
+    }
+  }
+
+  async function handleSyncAirtable() {
+    if (!calcResult) return
+    setSyncingAirtable(true)
+    setAirtableRes(null)
+    try {
+      const res = await syncQuoteToAirtable({
+        client_name: calcResult.client_name,
+        city: calcResult.city,
+        human_validated: brunoValidated,
+        supplies_ht: calcResult.supplies_ht,
+        labor_ht: calcResult.labor_ht,
+        total_ht: calcResult.total_ht,
+        total_ttc: calcResult.total_ttc,
+        gross_margin_eur: calcResult.gross_margin_eur,
+        gross_margin_pct: calcResult.gross_margin_pct,
+        alerts: calcResult.alerts,
+        blocking_alerts: calcResult.blocking_alerts,
+        lines: calcResult.lines.map((l) => ({
+          ref_product: l.ref_product,
+          designation: l.designation,
+          supplier: l.supplier || 'Sur-mesure',
+          quantity: l.quantity,
+          line_sale_ht: l.line_sale_ht,
+          tva_rate: l.tva_rate,
+          rule_code: l.rule_code,
+        })),
+      })
+      setAirtableRes(res)
+    } finally {
+      setSyncingAirtable(false)
     }
   }
 
@@ -710,7 +752,7 @@ export function QuotesPage({
                           </select>
                         </div>
 
-                        <div className="sm:col-span-4">
+                        <div className="sm:col-span-3">
                           <label className="block text-[11px] font-semibold uppercase tracking-wide text-muted">
                             Désignation
                           </label>
@@ -728,8 +770,8 @@ export function QuotesPage({
                           />
                         </div>
 
-                        <div className="grid grid-cols-3 gap-2 sm:col-span-3">
-                          <div className="col-span-2">
+                        <div className="flex gap-2 sm:col-span-4">
+                          <div className="min-w-0 flex-1">
                             <label className="block text-[11px] font-semibold uppercase tracking-wide text-muted">
                               Cotes
                             </label>
@@ -746,7 +788,7 @@ export function QuotesPage({
                               className="mt-1 w-full rounded-md border border-hairline bg-white px-2 py-1.5 text-xs text-ink focus:border-brand focus:outline-none"
                             />
                           </div>
-                          <div>
+                          <div className="w-16 shrink-0">
                             <label className="block text-[11px] font-semibold uppercase tracking-wide text-muted">
                               Qté
                             </label>
@@ -761,7 +803,7 @@ export function QuotesPage({
                                   prev.map((l) => (l.uid === line.uid ? { ...l, quantity: q } : l)),
                                 )
                               }}
-                              className="mt-1 w-full rounded-md border border-hairline bg-white px-2 py-1.5 font-mono text-xs text-ink focus:border-brand focus:outline-none"
+                              className="mt-1 w-full rounded-md border border-hairline bg-white px-2 py-1.5 text-center font-mono text-xs text-ink focus:border-brand focus:outline-none"
                             />
                           </div>
                         </div>
@@ -1057,6 +1099,17 @@ export function QuotesPage({
                       </button>
 
                       <button
+                        id="btn-sync-airtable-quote"
+                        type="button"
+                        disabled={syncingAirtable}
+                        onClick={() => void handleSyncAirtable()}
+                        className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-hairline bg-white px-3 py-2 text-xs font-semibold text-ink hover:border-brand disabled:opacity-60"
+                      >
+                        <Database className="h-3.5 w-3.5 text-brand" />
+                        <span>{syncingAirtable ? 'Envoi...' : 'Airtable'}</span>
+                      </button>
+
+                      <button
                         type="button"
                         onClick={() => void handleCopySummary()}
                         className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-hairline bg-white px-3 py-2 text-xs font-semibold text-ink hover:border-brand"
@@ -1065,6 +1118,47 @@ export function QuotesPage({
                         <span>{copiedSummary ? 'Copié' : 'Copier'}</span>
                       </button>
                     </div>
+
+                    {airtableRes && (
+                      <div
+                        className={`mt-3 rounded-lg border p-3 text-xs ${
+                          airtableRes.synced
+                            ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                            : 'border-hairline bg-white text-ink'
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-semibold">{airtableRes.message}</span>
+                          <div className="flex items-center gap-2">
+                            {airtableRes.airtable_url && (
+                              <a
+                                href={airtableRes.airtable_url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
+                              >
+                                <span>Airtable</span>
+                                <ExternalLink className="h-3 w-3" />
+                              </a>
+                            )}
+                            {!airtableRes.synced && onNavigate && (
+                              <button
+                                type="button"
+                                onClick={() => onNavigate('settings')}
+                                className="font-semibold text-brand hover:underline"
+                              >
+                                Configurer →
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                        {airtableRes.payload_preview && (
+                          <pre className="mt-2 max-h-28 overflow-auto rounded bg-canvas p-2 font-mono text-[10.5px] text-muted">
+                            {JSON.stringify(airtableRes.payload_preview, null, 2)}
+                          </pre>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               ) : rightTab === 'preview' ? (

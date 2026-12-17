@@ -154,22 +154,31 @@ class RulesPricingEngine:
             line_bases.append(round(line_supply + line_labor, 2))
             line_rates.append(res.tva_rate)
 
-        # --- trajet et repas (hypothèses de gestion, voir l'en-tête) ---
+        # --- trajet et repas (hypothèses configurables depuis Paramètres, défauts atelier Bruno) ---
+        from app.services.runtime_config import runtime_config
+
+        free_travel_max = int(runtime_config.free_travel_max_min)
+        vehicle_km_cost = float(runtime_config.vehicle_cost_per_km)
+        installer_day_eur = float(runtime_config.installer_travel_day_eur)
+        meal_hour_eur = float(runtime_config.meal_eur_per_hour_person)
+        hours_day_person = max(1.0, float(runtime_config.hours_per_day_person))
+        acompte_ratio = float(runtime_config.acompte_rate_pct) / 100.0
+
         minutes, km, city_known = resolve_travel(req.city, req.travel_minutes_override, req.travel_km_override)
         if not city_known:
             alerts.append(f"Ville '{req.city}' absente du barème : trajet estimé à {minutes} min / {km:g} km, à confirmer.")
-        nb_jours = max(1, math.ceil(total_hours / (HOURS_PER_DAY_PERSON * max(req.nb_poseurs, 1)))) if total_hours else 1
+        nb_jours = max(1, math.ceil(total_hours / (hours_day_person * max(req.nb_poseurs, 1)))) if total_hours else 1
         travel = meals = 0.0
-        if minutes > FREE_TRAVEL_MAX_MIN and total_hours:
-            travel = round(km * 2 * nb_jours * VEHICLE_COST_PER_KM + req.nb_poseurs * nb_jours * INSTALLER_TRAVEL_DAY_EUR, 2)
+        if minutes > free_travel_max and total_hours:
+            travel = round(km * 2 * nb_jours * vehicle_km_cost + req.nb_poseurs * nb_jours * installer_day_eur, 2)
             travel_hours = minutes * 2 / 60.0 * nb_jours * req.nb_poseurs
-            meals = round((total_hours + travel_hours) * MEAL_EUR_PER_HOUR_PERSON, 2)
+            meals = round((total_hours + travel_hours) * meal_hour_eur, 2)
             proofs.append(
-                f"TRAJET : {minutes} min > {FREE_TRAVEL_MAX_MIN} min depuis {DEPART_SITE} -> facturé "
+                f"TRAJET : {minutes} min > {free_travel_max} min depuis {DEPART_SITE} -> facturé "
                 f"({km:g} km AR x {nb_jours} j + panier repas)"
             )
         elif total_hours:
-            proofs.append(f"TRAJET : {minutes} min <= {FREE_TRAVEL_MAX_MIN} min depuis {DEPART_SITE} -> offert")
+            proofs.append(f"TRAJET : {minutes} min <= {free_travel_max} min depuis {DEPART_SITE} -> offert")
 
         # --- TVA par ligne : frais de déplacement répartis au prorata, reste sur le dernier taux ---
         extras = round(travel + meals, 2)
@@ -200,7 +209,7 @@ class RulesPricingEngine:
             labor_surcharge_pct=surcharge_pct,
             total_ht=total_ht,
             total_ttc=total_ttc,
-            acompte_30_ttc=round(total_ttc * ACOMPTE_RATE, 2),
+            acompte_30_ttc=round(total_ttc * acompte_ratio, 2),
             gross_margin_eur=margin,
             gross_margin_pct=round(margin / supplies * 100, 1) if supplies else 0.0,
             tva_buckets=buckets,

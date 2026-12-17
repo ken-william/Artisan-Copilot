@@ -24,6 +24,14 @@ export interface OkfRule {
   mandatory_mention: string
   regulatory_source: string
   okf_file: string
+  kind?: string
+  perf_kind?: string
+  perf_op?: string
+  perf_threshold?: number | null
+  applies_to?: string[]
+  min_building_age_years?: number | null
+  trigger?: string
+  min_floor?: number | null
 }
 
 export interface OkfAgreement {

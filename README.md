@@ -1,14 +1,21 @@
 # Artisan-Copilot — Les Ateliers Michel
 
-Copilote d'atelier pour PME de menuiserie RGE (cas fictif **Les Ateliers Michel**, Le Lion-d'Angers / Angers) : pré-devis multi-fournisseurs et multi-TVA, graphe de gouvernance **OKF** sans RAG vectoriel, contrôle de marge sur factures scannées, détection d'anomalies et assistant **Google ADK**.
+Copilote d'atelier pour PME de menuiserie RGE (cas fictif **Les Ateliers Michel**, Le Lion-d'Angers / Angers) : pré-devis multi-fournisseurs et multi-TVA, graphe de gouvernance **OKF / Neo4j** sans RAG vectoriel, éditeur graphique des règles sans code, contrôle de marge sur factures scannées, connecteur **Airtable** et assistant **Google ADK**.
 
 > [!IMPORTANT]
-> **Règle métier** : l'IA extrait et explique en citant ses sources ; le moteur Python + Graphe calcule à 100 % ; aucun devis ni tarif ne part sans validation humaine explicite.
+> **Règle métier** : l'IA extrait et explique en citant ses sources ; le moteur Python + Graphe calcule à 100 % ; aucun devis ni tarif ne part sans validation humaine explicite de Bruno.
 
-## Démarrage rapide (3 commandes)
+## Liens en ligne (Démonstration V1)
+
+- **Interface web (Vercel + Backend connecté)** : https://artisan-copilot.vercel.app/
+- **API & Documentation interactive (Swagger Render)** : https://artisan-copilot-api.onrender.com/docs *(instance gratuite : prévoir ~30–50 s au premier réveil)*
+- **Miroir statique (GitHub Pages)** : https://ken-william.github.io/Artisan-Copilot/
+- **Manuel de prise en main client** : [`docs/GUIDE_UTILISATEUR.md`](docs/GUIDE_UTILISATEUR.md)
+
+## Démarrage rapide en local (3 commandes)
 
 ```bash
-# 1. Backend (ETL + Graphe OKF + API FastAPI + Google ADK)
+# 1. Backend (ETL SQL + Graphe OKF + API FastAPI + Google ADK)
 cd backend && python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 python -m app.etl.ingest && uvicorn app.api.main:app --reload --port 8000
 
@@ -16,34 +23,45 @@ python -m app.etl.ingest && uvicorn app.api.main:app --reload --port 8000
 cd frontend && npm install && npm run dev
 ```
 
-- Interface web : `http://localhost:5173`
+- Interface locale : `http://localhost:5173`
 - Documentation OpenAPI : `http://localhost:8000/docs`
 - Tests unitaires & API : `cd backend && pytest tests -v`
 
-## Architecture & Gouvernance
+## Architecture : Socle V1 livré vs Évolution Phase 2
 
-- **Socle V1 retenu (Option 1 — 0 à 3 €/mois)** : `FastAPI` + `Google ADK` (`5 FunctionTools` métier, sans RAG vectoriel) + `SQLAlchemy` (SQLite local / PostgreSQL Supabase) + `Graphe OKF` chargé dans `Neo4j` (requêtes `Cypher`, repli automatique sur les fiches sans base) + `PDF 3 pages` + sync `Airtable` optionnelle.
-- **Graphe de connaissances** : 14 produits, 9 règles (RGE, TVA, majorations), 5 accords fournisseurs. Les seuils (Uw, Ud, DeltaR, majorations) sont des champs des fiches `data/okf/`, jamais du code : modifier une fiche change la décision. Export complet : `GET /api/graph/cypher`.
-- **Moteur de prix déterministe** : TVA par ligne (jamais de TVA moyenne), majorations lues dans le graphe, trajet offert jusqu'à 45 min, marge avec remise d'accord, alertes bloquantes. `requires_human_validation` est toujours vrai.
-- **Secrets** : `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD` uniquement en variables d'environnement (`.env`, Render), jamais dans le dépôt. Sans mot de passe, le graphe tourne sur les fiches en mémoire.
-- **Évolution Phase 2 (Option 2)** : branchement `BigQuery` (`ObjectRef` multimodal) + `Google Cloud Conversational Analytics API` + `MCP` (`~16–30 €/mois` dès 2027).
-- Détails complets, coûts et banc d'essai comparatif : [`docs/ARCHITECTURE_ET_COUTS.md`](docs/ARCHITECTURE_ET_COUTS.md).
+### 1. Livré et vérifié en V1 (Option 1 — 0 à 3 €/mois)
+- **Pipeline Data & SQL (`#2`)** : ingestion et nettoyage de 5 sources réelles en SQLite via SQLAlchemy (`95` devis uniques, `157 238 €` signés, `109` poses dont `+97 h` d'écart, `6` factures / `19` lignes, `219` écritures FEC, `28` alertes) — détail chiffré dans [`docs/ISSUE_2_DATA.md`](docs/ISSUE_2_DATA.md).
+- **Graphe OKF & Neo4j (`#3`)** : `28` fiches Markdown + YAML dans `data/okf/` (`14` produits, `9` règles RGE/TVA/majorations, `5` accords fournisseurs) chargées dans **Neo4j** en **Cypher** (`GET /api/graph/cypher`), avec repli automatique en mémoire sans serveur Neo4j.
+- **Éditeur graphique de gouvernance (sans code)** : directement dans l'onglet **Règles & transparence → Éditer & gouverner**, le dirigeant peut modifier un seuil thermique (`Uw`, `Ud`, `ΔR`), un taux de TVA, un accord fournisseur (ex. réactiver Millet) ou un produit et recharger le graphe instantanément.
+- **Moteur de prix déterministe (`#4`)** : TVA calculée ligne par ligne (jamais de TVA moyenne), majorations lues dans le graphe, trajet offert jusqu'à 45 min, vérification des accords, garde-fou sur-mesure (`requires_human_validation = True`), hypothèses atelier ajustables dans **Paramètres & aide**.
+- **API FastAPI + Agent Google ADK (`#5`)** : `5 FunctionTools` métier sans RAG vectoriel (`extract_chantier_notes`, `query_knowledge_graph`, `compute_deterministic_quote`, `query_atelier_kpis`, `check_supplier_agreements`) + pare-feu anti-injection (`sanitize_field_notes`) + repli déterministe sans clé Gemini.
+- **Interface 6 écrans (`#6`, `#7`, `#8`) & Connecteur Airtable** : `Accueil`, `Mes devis` (`Atelier Pré-Devis` + `Aperçu client` imprimable PDF + envoi `Airtable` + `Dossiers devis`), `Chantiers & poses`, `Tarifs & factures`, `Règles & transparence` et `Paramètres & aide` (saisie sécurisée des clés API, test & création de tables Airtable, guide client).
+
+### 2. Évolutions Phase 2 & Extensions (Roadmap)
+- **Architecture Option 2 (BigQuery + MCP)** : branchement `BigQuery` (`ObjectRef` multimodal) + `Google Cloud Conversational Analytics API` + `McpToolset` (`~16–30 €/mois` dès 2027) — comparatif détaillé dans [`docs/ARCHITECTURE_ET_COUTS.md`](docs/ARCHITECTURE_ET_COUTS.md).
+- **Extensions produit & infra** : instance **Neo4j Aura** permanente, OCR automatisé sur de nouveaux scans de factures, et génération PDF serveur 3 pages (maquette/POC explorée sur la branche de référence `sandbox/poc-complet`).
 
 ## Structure du dépôt
 
 ```text
-data/raw/         # Données fictives brutes (référentiels, devis, poses, compta, factures JPG, notes)
-data/okf/         # Fiches de gouvernance OKF (Markdown + YAML) compilées dans le graphe
-backend/app/      # ETL, modèles SQL, graphe OKF, moteur déterministe, agent ADK, PDF, Airtable, FastAPI
-backend/tests/    # 12+ cas pièges RGE/Multi-TVA/ETL + tests API
-frontend/         # Squelette React + TypeScript + Tailwind aligné charte v2 (#FAF9F6 / #222221 / #F26100)
+data/raw/         # Données fictives brutes (référentiels Excel, devis, poses, compta CSV, factures JPG, notes)
+data/okf/         # 28 fiches de gouvernance OKF (Markdown + YAML) éditables et compilées dans le graphe
+backend/app/      # ETL, SQLAlchemy, graphe OKF/Neo4j + writer, moteur déterministe, agent ADK, services Airtable/config, FastAPI
+backend/tests/    # 30 tests automatisés (règles pièges RGE/Multi-TVA, ETL, Neo4j/Cypher, API, gouvernance & Airtable)
+frontend/         # Application React + TypeScript + Tailwind à 6 écrans (#FAF9F6 / #222221 / #F26100)
+docs/             # Manuel utilisateur client, Architecture & coûts, Audit data (#2), Guide Git équipe
 ```
+
+## Répartition équipe & qualité
+
+- **3 contributeurs, 9 issues socle clôturées par PR vers `develop`** : **Linda** (`#2` Data & Accueil), **Harald** (`#3` Neo4j/Cypher, `#4` Moteur déterministe & Règles), **Théophane** (`#1`, `#5` API/ADK, `#6`–`#8` Front & suite + gouvernance/Airtable, `#9` CI & déploiement).
+- **Tests CI** : 30 tests Python (`pytest tests -v`) + double build TypeScript/Vite à chaque Pull Request.
+- **Secrets** : aucun jeton ni mot de passe dans le dépôt ; gestion via `.env` / Render Environment ou saisie masquée en session dans **Paramètres & aide**.
 
 ## Limites connues (V1)
 
-- Les cotes spéciales hors grille standard (ex. fenêtre cintrée) bloquent le chiffrage automatique et exigent une saisie manuelle fournisseur par le commercial.
-- Connexion à une instance Neo4j réelle non couverte par les tests automatiques (faux driver) : à vérifier en conditions réelles.
-- Hypothèses de trajet (45 min, 0,65 €/km, 12,50 € par poseur et par jour, 2 €/h de panier repas, 7 h par jour et par poseur, barème de villes) fournies par l'équipe, absentes de la feuille de règles, à valider avec Bruno.
-- Non modélisés : location de nacelle ou d'échafaudage, supplément énergie, remise commerciale, dérive des factures fournisseurs, condition Sw >= 0,3 de RGE-FEN-01.
-- Sans `AIRTABLE_API_KEY`, la synchronisation Airtable fonctionne en mode `dry_run` (aperçu JSON structuré).
-- Sans `OPENROUTESERVICE_API_KEY`, le temps de trajet depuis Le Lion-d'Angers s'appuie sur le barème communal Maine-et-Loire intégré (surchargeable manuellement).
+- Les cotes spéciales hors grille standard (ex. fenêtre cintrée) bloquent le chiffrage automatique et exigent une saisie manuelle par le commercial.
+- Connexion à un serveur Neo4j distant testée avec un driver simulé en CI (`test_16`, `test_17`) : prévoir une instance Neo4j Aura et ses variables d'environnement pour l'exécution distante permanente.
+- Hypothèses de trajet et panier repas par défaut (`45 min`, `0,65 €/km`, `12,50 €/poseur/j`, `2 €/h`, `7 h/j`) absentes de l'Excel initial, configurables dans **Paramètres & aide** et à confirmer avec Bruno.
+- Non modélisés dans le chiffrage devis (`pricing.py`) : location nacelle/échafaudage, supplément énergie, remise commerciale manuelle, condition `Sw >= 0,3` de `RGE-FEN-01` et répercussion automatique des hausses fournisseurs sur les prix de vente (la détection des dérives factures est en revanche active dans l'ETL et l'écran **Tarifs & factures**).
+- Sur l'hébergement gratuit Render (système de fichiers éphémère), les éditions OKF et clés saisies dans l'interface s'appliquent immédiatement en session active, mais sont réinitialisées au redémarrage du conteneur (pour figer en production : commit des `.md` dans Git et variables d'environnement Render).
