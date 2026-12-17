@@ -19,6 +19,7 @@ interface HomePageProps {
   kpis: KpiSummary
   alerts: AlertItem[]
   onNavigate: (tab: NavTab) => void
+  onNewQuote?: () => void
 }
 
 const QUICK_PROMPTS = [
@@ -40,7 +41,7 @@ function formatEur(val: number): string {
   return new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(val) + ' €'
 }
 
-export function HomePage({ kpis, alerts, onNavigate }: HomePageProps) {
+export function HomePage({ kpis, alerts, onNavigate, onNewQuote }: HomePageProps) {
   const [query, setQuery] = useState('')
   const [asking, setAsking] = useState(false)
   const [chatResult, setChatResult] = useState<ChatResponse | null>(null)
@@ -116,7 +117,7 @@ export function HomePage({ kpis, alerts, onNavigate }: HomePageProps) {
           <button
             id="btn-nouveau-devis"
             type="button"
-            onClick={() => onNavigate('quotes')}
+            onClick={() => (onNewQuote ? onNewQuote() : onNavigate('quotes'))}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-hover"
           >
             <Plus className="h-4 w-4" />

@@ -368,7 +368,62 @@ export const SNAPSHOT_ALERTS: AlertItem[] = [
   },
 ]
 
-export const SNAPSHOT_QUOTES: { id: number; quote_number: string; quote_date: string; client_name: string; city: string; object_summary: string; total_ht: number; total_ttc: number | null; tva_rate: number | null; gross_margin_pct: number | null; status: string }[] = [
+export interface QuoteItem {
+  id: number
+  quote_number: string
+  quote_date: string
+  client_name: string
+  city: string
+  object_summary: string
+  total_ht: number
+  total_ttc: number | null
+  tva_rate: number | null
+  gross_margin_pct: number | null
+  status: string
+  follow_up?: string
+  remark?: string
+}
+
+export interface InstallationItem {
+  id: number
+  week: string
+  day_of_week: string
+  team: string
+  client_name: string
+  city: string
+  work_item: string
+  planned_hours: number
+  actual_hours: number | null
+  overrun_hours: number | null
+  note: string
+}
+
+export interface InvoiceLineItem {
+  id?: number
+  invoice_number?: string
+  raw_ref?: string
+  canonical_ref: string
+  designation: string
+  quantity: number
+  invoiced_pu_ht: number
+  bruno_pu_ht: number | null
+  drift_pct: number | null
+  real_margin_pct: number | null
+}
+
+export interface InvoiceItem {
+  invoice_number: string
+  supplier: string
+  invoice_date: string
+  total_ht: number
+  total_ttc: number
+  payment_note: string
+  scan_filename?: string
+  max_drift_pct: number
+  lines: InvoiceLineItem[]
+}
+
+export const SNAPSHOT_QUOTES: QuoteItem[] = [
   {
     id: 1,
     quote_number: 'DEV-2026-0041',
@@ -423,7 +478,7 @@ export const SNAPSHOT_QUOTES: { id: number; quote_number: string; quote_date: st
   },
 ]
 
-export const SNAPSHOT_INSTALLATIONS: { id: number; week: string; day_of_week: string; team: string; client_name: string; city: string; work_item: string; planned_hours: number; actual_hours: number | null; overrun_hours: number | null; note: string }[] = [
+export const SNAPSHOT_INSTALLATIONS: InstallationItem[] = [
   {
     id: 1,
     week: 'S24',
@@ -465,7 +520,7 @@ export const SNAPSHOT_INSTALLATIONS: { id: number; week: string; day_of_week: st
   },
 ]
 
-export const SNAPSHOT_INVOICES = [
+export const SNAPSHOT_INVOICES: InvoiceItem[] = [
   {
     invoice_number: 'FA5369',
     supplier: "MENUIZ'OUEST",
@@ -473,6 +528,7 @@ export const SNAPSHOT_INVOICES = [
     total_ht: 9818.19,
     total_ttc: 11781.83,
     payment_note: 'voir avoir',
+    scan_filename: 'scan_DOC_20260452.jpg',
     max_drift_pct: 9.8,
     lines: [
       {
@@ -502,6 +558,7 @@ export const SNAPSHOT_INVOICES = [
     total_ht: 7317.1,
     total_ttc: 8780.52,
     payment_note: 'payé chq 12/03',
+    scan_filename: 'scan_Numerisation_20260695.jpg',
     max_drift_pct: 8.7,
     lines: [
       {
@@ -522,6 +579,7 @@ export const SNAPSHOT_INVOICES = [
     total_ht: 5637.37,
     total_ttc: 6764.84,
     payment_note: 'voir avoir',
+    scan_filename: 'scan_IMG_20260256.jpg',
     max_drift_pct: 3.8,
     lines: [
       {
