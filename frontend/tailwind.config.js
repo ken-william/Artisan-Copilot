@@ -5,11 +5,12 @@ export default {
     extend: {
       colors: {
         canvas: '#FAF9F6',
+        well: '#F3F0E9',
         surface: '#FFFFFF',
         sidebar: '#222221',
         ink: '#181817',
         muted: '#6B6862',
-        hairline: '#E8E6E1',
+        hairline: '#E2DED6',
         brand: {
           DEFAULT: '#F26100',
           hover: '#D95700',
@@ -17,9 +18,10 @@ export default {
         },
       },
       fontFamily: {
-        heading: ['Raleway', 'system-ui', 'sans-serif'],
-        sans: ['Open Sans', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        editorial: ['Newsreader', 'Georgia', 'serif'],
+        heading: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        mono: ['IBM Plex Mono', 'monospace'],
       },
     },
   },

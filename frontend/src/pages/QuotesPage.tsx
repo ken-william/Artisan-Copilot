@@ -383,7 +383,7 @@ export function QuotesPage({
     <div className="mx-auto max-w-[1280px] space-y-6">
       <header className="flex flex-col gap-3 print:hidden sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-heading text-2xl font-bold tracking-tight text-ink">
+          <h1 className="font-editorial text-[28px] font-semibold leading-tight tracking-tight text-ink">
             Mes devis &amp; atelier de chiffrage
           </h1>
           <p className="mt-1 text-sm text-muted">
