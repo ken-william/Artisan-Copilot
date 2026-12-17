@@ -14,9 +14,9 @@ def test_okf_bundle_loads_and_generates_cypher():
     rules = graph.list_rules()
     agreements = graph.list_agreements()
 
-    assert len(products) == 8
-    assert len(rules) == 5
-    assert len(agreements) == 3
+    assert len(products) == 14
+    assert len(rules) == 9
+    assert len(agreements) == 5
 
     cypher = graph.export_cypher()
     assert "MERGE (p:Produit" in cypher

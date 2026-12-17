@@ -10,6 +10,9 @@ labor_surcharge_pct: 0.0
 mandatory_mention: Prestation d'agencement intérieur sur mesure / travaux neufs -
   TVA au taux normal de 20%
 regulatory_source: CGI Art. 256 et 278
+kind: normal_rate
+applies_to:
+- Agencement sur mesure
 ---
 
 # TVA-NEUF-AGENC-06 — TVA Taux Normal 20%

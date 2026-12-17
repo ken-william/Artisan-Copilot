@@ -10,6 +10,8 @@ labor_surcharge_pct: 0.0
 mandatory_mention: Travaux d'amélioration de l'habitat achevé depuis plus de 2 ans
   - TVA intermédiaire à 10% selon art. 279-0 bis du CGI
 regulatory_source: CGI Art. 279-0 bis
+kind: fallback
+min_building_age_years: 2
 ---
 
 # TVA-RENO-STD-05 — TVA Rénovation Non-RGE

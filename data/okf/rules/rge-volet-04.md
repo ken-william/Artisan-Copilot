@@ -10,6 +10,13 @@ labor_surcharge_pct: 0.0
 mandatory_mention: Volets roulants isolants Delta R > 0.22 m²K/W - TVA 5,5% - Conforme
   réglementation thermique
 regulatory_source: CGI Annexe 4 Art. 18 bis
+kind: eligibility
+perf_kind: DeltaR
+perf_op: '>'
+perf_threshold: 0.22
+applies_to:
+- Volets Roulants
+min_building_age_years: 2
 ---
 
 # RGE-VOLET-04 — Eligibilité Volets Isolants

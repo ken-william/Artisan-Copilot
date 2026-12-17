@@ -10,6 +10,13 @@ labor_surcharge_pct: 0.0
 mandatory_mention: Pose de baies vitrées performantes Uw <= 1.4 W/m²K - Eligible MaPrimeRénov
   & CEE - Qualification RGE Qualibat 3511
 regulatory_source: Arrêté du 17 novembre 2020 modifié 2026
+kind: eligibility
+perf_kind: Uw
+perf_op: <=
+perf_threshold: 1.4
+applies_to:
+- Baies Vitrées
+min_building_age_years: 2
 ---
 
 # RGE-BAIE-02 — Eligibilité RGE Baies Coulissantes

@@ -71,6 +71,16 @@ def load_okf_bundle(okf_dir: Path | None = None, root_dir: Path | None = None) -
                 mandatory_mention=str(raw.get("mandatory_mention", "")),
                 regulatory_source=str(raw.get("regulatory_source", "")),
                 okf_file=str(raw.get("okf_file", "")),
+                kind=str(raw.get("kind", "")),
+                perf_kind=str(raw.get("perf_kind", "")),
+                perf_op=str(raw.get("perf_op", "")),
+                perf_threshold=float(raw["perf_threshold"]) if raw.get("perf_threshold") is not None else None,
+                applies_to=[str(c) for c in (raw.get("applies_to") or [])],
+                min_building_age_years=(
+                    int(raw["min_building_age_years"]) if raw.get("min_building_age_years") is not None else None
+                ),
+                trigger=str(raw.get("trigger", "")),
+                min_floor=int(raw["min_floor"]) if raw.get("min_floor") is not None else None,
             )
             bundle.rules[rule.id] = rule
 
