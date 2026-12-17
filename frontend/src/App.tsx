@@ -110,15 +110,17 @@ export default function App() {
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile header bar */}
         <div className="flex items-center justify-between border-b border-hairline bg-white px-4 py-3 print:hidden lg:hidden">
-          <div className="flex items-center gap-2">
-            <span className="font-heading text-base font-bold text-brand">AM</span>
-            <span className="font-heading text-sm font-semibold text-ink">Les Ateliers Michel</span>
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-brand text-[11px] font-semibold text-white">
+              AM
+            </span>
+            <span className="text-sm font-medium text-ink">Ateliers Michel</span>
           </div>
           <button
             type="button"
             aria-label="Ouvrir le menu"
             onClick={() => setMobileOpen(true)}
-            className="rounded-lg border border-hairline p-2 text-ink"
+            className="rounded-full border border-hairline p-2 text-ink"
           >
             <Menu className="h-4 w-4" />
           </button>

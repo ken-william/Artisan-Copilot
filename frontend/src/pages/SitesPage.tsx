@@ -38,50 +38,50 @@ export function SitesPage({ installations }: SitesPageProps) {
   }, [installations, onlyOverrun, searchQuery])
 
   return (
-    <div className="mx-auto max-w-[1280px] space-y-6">
+    <div className="mx-auto max-w-[1220px] space-y-6">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-editorial text-[28px] font-semibold leading-tight tracking-tight text-ink">
+          <h1 className="text-[26px] font-medium leading-tight tracking-[-0.025em] text-ink">
             Chantiers &amp; heures de pose
           </h1>
           <p className="mt-1 text-sm text-muted">
             Suivi comparatif des heures prévues et réalisées par équipe terrain
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-200 bg-amber-50 px-3 py-1.5 font-mono text-xs font-semibold text-amber-800">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1.5 font-mono text-xs font-medium text-amber-800">
           <Clock className="h-3.5 w-3.5" />
           {totalOverrunHours > 0 ? `+${totalOverrunHours}` : totalOverrunHours} h cumulées · {overrunCount} chantiers en dépassement
         </span>
       </header>
 
-      <section className="overflow-hidden rounded-lg border border-hairline bg-white">
+      <section className="overflow-hidden rounded-2xl border border-hairline bg-white">
         <div className="flex flex-col gap-3 border-b border-hairline px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <Hammer className="h-4 w-4 text-brand" />
-            <h2 className="font-heading text-base font-bold text-ink">
+            <h2 className="text-base font-semibold text-ink">
               Relevé des chantiers ({filtered.length})
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-muted" />
+              <Search className="pointer-events-none absolute left-3 top-2 h-3.5 w-3.5 text-muted" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Client, commune, équipe..."
-                className="w-52 rounded-lg border border-hairline bg-canvas py-1.5 pl-8 pr-3 text-xs text-ink placeholder:text-muted/80 focus:border-brand focus:bg-white focus:outline-none"
+                className="w-52 rounded-full border border-hairline bg-well py-1.5 pl-8 pr-3 text-xs text-ink placeholder:text-muted/80 focus:border-ink/30 focus:bg-white focus:outline-none"
               />
             </div>
 
             <button
               type="button"
               onClick={() => setOnlyOverrun((v) => !v)}
-              className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
+              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                 onlyOverrun
-                  ? 'border-sidebar bg-sidebar text-white'
-                  : 'border-hairline bg-canvas text-ink hover:border-brand'
+                  ? 'border-ink bg-ink text-white'
+                  : 'border-hairline bg-well text-ink hover:border-brand hover:text-brand'
               }`}
             >
               {onlyOverrun ? 'Tous les chantiers' : 'Dépassements uniquement'}
@@ -91,7 +91,7 @@ export function SitesPage({ installations }: SitesPageProps) {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-hairline bg-canvas text-xs font-semibold uppercase tracking-wide text-muted">
+            <thead className="border-b border-hairline bg-well text-xs font-medium uppercase tracking-wide text-muted">
               <tr>
                 <th className="px-5 py-3">Semaine</th>
                 <th className="px-5 py-3">Client &amp; Lieu</th>
@@ -103,30 +103,30 @@ export function SitesPage({ installations }: SitesPageProps) {
             </thead>
             <tbody className="divide-y divide-hairline">
               {filtered.map((inst) => (
-                <tr key={inst.id} className="hover:bg-canvas/60">
-                  <td className="whitespace-nowrap px-5 py-3.5 font-mono text-xs font-semibold text-ink">
+                <tr key={inst.id} className="hover:bg-well/70">
+                  <td className="whitespace-nowrap px-5 py-3.5 font-mono text-xs font-medium text-ink">
                     {inst.week} · {inst.day_of_week}
                   </td>
                   <td className="px-5 py-3.5">
-                    <p className="font-semibold text-ink">{inst.client_name}</p>
+                    <p className="font-medium text-ink">{inst.client_name}</p>
                     <p className="text-xs text-muted">{inst.city}</p>
                   </td>
                   <td className="px-5 py-3.5">
-                    <p className="text-xs font-semibold text-ink">{inst.team}</p>
+                    <p className="text-xs font-medium text-ink">{inst.team}</p>
                     <p className="text-xs text-muted">{inst.work_item}</p>
                     {inst.note && <p className="mt-0.5 text-[11px] text-muted/90">{inst.note}</p>}
                   </td>
                   <td className="whitespace-nowrap px-5 py-3.5 text-right font-mono text-xs text-muted tabular-nums">
                     {inst.planned_hours} h
                   </td>
-                  <td className="whitespace-nowrap px-5 py-3.5 text-right font-mono text-xs font-semibold text-ink tabular-nums">
+                  <td className="whitespace-nowrap px-5 py-3.5 text-right font-mono text-xs font-medium text-ink tabular-nums">
                     {inst.actual_hours ?? '—'} h
                   </td>
                   <td className="whitespace-nowrap px-5 py-3.5 text-right">
                     <span
-                      className={`rounded-md px-2 py-0.5 font-mono text-xs font-semibold ${
+                      className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-medium ${
                         inst.overrun_hours === null
-                          ? 'bg-stone-100 text-stone-700'
+                          ? 'bg-well text-muted'
                           : inst.overrun_hours > 0
                             ? 'bg-amber-50 text-amber-800'
                             : 'bg-emerald-50 text-emerald-700'

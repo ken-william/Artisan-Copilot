@@ -11,7 +11,7 @@ import {
   RotateCcw,
   Save,
   Send,
-  Sparkles,
+  SlidersHorizontal,
   Wrench,
 } from 'lucide-react'
 import type { NavTab } from '../components/Sidebar'
@@ -239,10 +239,10 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
   }
 
   return (
-    <div className="mx-auto max-w-[1280px] space-y-6">
+    <div className="mx-auto max-w-[1220px] space-y-6">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-editorial text-[28px] font-semibold leading-tight tracking-tight text-ink">
+          <h1 className="text-[26px] font-medium leading-tight tracking-[-0.025em] text-ink">
             Paramètres, intégrations &amp; guide client
           </h1>
           <p className="mt-1 text-sm text-muted">
@@ -255,7 +255,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
           type="button"
           disabled={saving || loading}
           onClick={() => void handleSaveAll()}
-          className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-hover disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-brand disabled:opacity-60"
         >
           {saving ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
           <span>Enregistrer les paramètres</span>
@@ -277,7 +277,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
       {/* Live Status Strip */}
       {snapshot && (
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-lg border border-hairline bg-white p-4">
+          <div className="rounded-2xl border border-hairline bg-white p-4">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">Airtable CRM</p>
             <p className="mt-1.5 flex items-center gap-2 text-sm font-semibold text-ink">
               <span
@@ -290,7 +290,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
             <p className="mt-1 font-mono text-[11px] text-muted">Base : {snapshot.airtable_base_id}</p>
           </div>
 
-          <div className="rounded-lg border border-hairline bg-white p-4">
+          <div className="rounded-2xl border border-hairline bg-white p-4">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">Assistant Google ADK</p>
             <p className="mt-1.5 flex items-center gap-2 text-sm font-semibold text-ink">
               <span
@@ -303,7 +303,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
             <p className="mt-1 font-mono text-[11px] text-muted">{snapshot.gemini_model}</p>
           </div>
 
-          <div className="rounded-lg border border-hairline bg-white p-4">
+          <div className="rounded-2xl border border-hairline bg-white p-4">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">Graphe OKF / Neo4j</p>
             <p className="mt-1.5 flex items-center gap-2 text-sm font-semibold text-ink">
               <span
@@ -318,7 +318,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
             <p className="mt-1 font-mono text-[11px] text-muted">{snapshot.status.graph_backend}</p>
           </div>
 
-          <div className="rounded-lg border border-hairline bg-white p-4">
+          <div className="rounded-2xl border border-hairline bg-white p-4">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">Base Atelier</p>
             <p className="mt-1.5 flex items-center gap-2 text-sm font-semibold text-ink">
               <CheckCircle2 className="h-4 w-4 text-emerald-600" />
@@ -334,7 +334,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
       {/* Main Grid: Airtable + AI/Neo4j + Workshop Pricing */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left 7 cols: Airtable Connector */}
-        <div className="rounded-lg border border-hairline bg-white p-5 lg:col-span-7">
+        <div className="rounded-2xl border border-hairline bg-white p-5 lg:col-span-7">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
               <h2 className="flex items-center gap-2 font-heading text-base font-bold text-ink">
@@ -369,7 +369,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
                         ? `Déjà configuré (${snapshot.airtable_api_key.masked}) — saisir pour remplacer`
                         : 'patXXXXXXXXXXXXXX.YYYYYY...'
                     }
-                    className="w-full rounded-lg border border-hairline bg-canvas px-3 py-2 pr-9 font-mono text-xs text-ink focus:border-brand focus:bg-white focus:outline-none"
+                    className="w-full rounded-lg border border-hairline bg-well px-3 py-2 pr-9 font-mono text-xs text-ink focus:border-brand focus:bg-white focus:outline-none"
                   />
                   <button
                     type="button"
@@ -401,7 +401,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
                 type="text"
                 value={baseId}
                 onChange={(e) => setBaseId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-xs text-ink focus:border-brand focus:bg-white focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 font-mono text-xs text-ink focus:border-brand focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -414,7 +414,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
                 type="text"
                 value={quotesTable}
                 onChange={(e) => setQuotesTable(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-xs text-ink focus:border-brand focus:bg-white focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 text-xs text-ink focus:border-brand focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -427,7 +427,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
                 type="text"
                 value={linesTable}
                 onChange={(e) => setLinesTable(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-xs text-ink focus:border-brand focus:bg-white focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 text-xs text-ink focus:border-brand focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -438,7 +438,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
               type="button"
               disabled={atBusy}
               onClick={() => void handleTestAirtable()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-sidebar px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-ink disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-brand disabled:opacity-60"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${atBusy ? 'animate-spin' : ''}`} />
               <span>Tester la connexion</span>
@@ -449,7 +449,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
               type="button"
               disabled={atBusy}
               onClick={() => void handleBootstrapAirtable()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-white px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-brand disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-hairline bg-white px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-brand disabled:opacity-60"
             >
               <Wrench className="h-3.5 w-3.5" />
               <span>Initialiser les tables</span>
@@ -460,7 +460,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
               type="button"
               disabled={atBusy}
               onClick={() => void handleSyncTestQuote()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-white px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-brand disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-hairline bg-white px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-brand disabled:opacity-60"
             >
               <Send className="h-3.5 w-3.5" />
               <span>Envoyer un devis test</span>
@@ -516,7 +516,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
           )}
 
           {atSync && (
-            <div className="mt-3 rounded-lg border border-hairline bg-canvas p-3.5 text-xs">
+            <div className="mt-3 rounded-lg border border-hairline bg-well p-3.5 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-semibold text-ink">{atSync.message}</p>
                 {atSync.airtable_url && (
@@ -568,7 +568,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
         {/* Right 5 cols: AI/Neo4j + Bruno Pricing */}
         <div className="space-y-6 lg:col-span-5">
           {/* AI & Neo4j */}
-          <div className="rounded-lg border border-hairline bg-white p-5">
+          <div className="rounded-2xl border border-hairline bg-white p-5">
             <h2 className="flex items-center gap-2 font-heading text-base font-bold text-ink">
               <KeyRound className="h-4 w-4 text-brand" />
               <span>Clés IA (Google ADK) &amp; Graphe Neo4j</span>
@@ -594,7 +594,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
                           ? `Active (${snapshot.google_api_key.masked})`
                           : 'Vide = repli déterministe garanti'
                       }
-                      className="w-full rounded-lg border border-hairline bg-canvas px-3 py-2 pr-9 font-mono text-xs text-ink"
+                      className="w-full rounded-lg border border-hairline bg-well px-3 py-2 pr-9 font-mono text-xs text-ink"
                     />
                     <button
                       type="button"
@@ -624,7 +624,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
                   id="select-gemini-model"
                   value={geminiModel}
                   onChange={(e) => setGeminiModel(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-xs text-ink"
+                  className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 font-mono text-xs text-ink"
                 >
                   <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (Option 1 · 1–3 €/mois)</option>
                   <option value="gemini-2.5-flash">gemini-2.5-flash</option>
@@ -638,7 +638,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
                     type="text"
                     value={neo4jUri}
                     onChange={(e) => setNeo4jUri(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink"
+                    className="mt-1 w-full rounded-lg border border-hairline bg-well px-2.5 py-1.5 font-mono text-xs text-ink"
                   />
                 </div>
                 <div>
@@ -647,7 +647,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
                     type="text"
                     value={neo4jUser}
                     onChange={(e) => setNeo4jUser(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-2.5 py-1.5 font-mono text-xs text-ink"
+                    className="mt-1 w-full rounded-lg border border-hairline bg-well px-2.5 py-1.5 font-mono text-xs text-ink"
                   />
                 </div>
               </div>
@@ -665,7 +665,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
                           ? `Configuré (${snapshot.neo4j_password.masked})`
                           : 'Vide = repli automatique OKF en mémoire'
                       }
-                      className="w-full rounded-lg border border-hairline bg-canvas px-3 py-1.5 pr-9 font-mono text-xs text-ink"
+                      className="w-full rounded-lg border border-hairline bg-well px-3 py-1.5 pr-9 font-mono text-xs text-ink"
                     />
                     <button
                       type="button"
@@ -678,24 +678,24 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
                   <button
                     type="button"
                     onClick={() => void handleReloadGraph()}
-                    className="rounded-lg border border-hairline bg-canvas px-3 py-1.5 text-xs font-semibold text-ink hover:border-brand"
+                    className="rounded-lg border border-hairline bg-well px-3 py-1.5 text-xs font-semibold text-ink hover:border-brand"
                   >
                     Recharger
                   </button>
                 </div>
               </div>
 
-              <p className="rounded-md border border-hairline bg-canvas px-3 py-2 text-[11px] text-muted">
+              <p className="rounded-md border border-hairline bg-well px-3 py-2 text-[11px] text-muted">
                 Sur l&apos;hébergement gratuit Render, les saisies ci-dessus s&apos;appliquent immédiatement en mémoire ; pour les figer après redémarrage, reportez-les dans les variables d&apos;environnement Render.
               </p>
             </div>
           </div>
 
           {/* Bruno Workshop Assumptions */}
-          <div className="rounded-lg border border-hairline bg-white p-5">
+          <div className="rounded-2xl border border-hairline bg-white p-5">
             <div className="flex items-center justify-between">
               <h2 className="flex items-center gap-2 font-heading text-base font-bold text-ink">
-                <Sparkles className="h-4 w-4 text-brand" />
+                <SlidersHorizontal className="h-4 w-4 text-brand" />
                 <span>Hypothèses tarifaires Bruno</span>
               </h2>
               <button
@@ -716,7 +716,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
                   step="0.5"
                   value={marginTargetPct}
                   onChange={(e) => setMarginTargetPct(Number(e.target.value))}
-                  className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-2.5 py-1.5 font-mono text-sm text-ink"
+                  className="mt-1 w-full rounded-lg border border-hairline bg-well px-2.5 py-1.5 font-mono text-sm text-ink"
                 />
               </div>
               <div>
@@ -726,7 +726,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
                   type="number"
                   value={freeTravelMaxMin}
                   onChange={(e) => setFreeTravelMaxMin(Number(e.target.value))}
-                  className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-2.5 py-1.5 font-mono text-sm text-ink"
+                  className="mt-1 w-full rounded-lg border border-hairline bg-well px-2.5 py-1.5 font-mono text-sm text-ink"
                 />
               </div>
               <div>
@@ -736,7 +736,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
                   step="0.05"
                   value={vehicleCostPerKm}
                   onChange={(e) => setVehicleCostPerKm(Number(e.target.value))}
-                  className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-2.5 py-1.5 font-mono text-sm text-ink"
+                  className="mt-1 w-full rounded-lg border border-hairline bg-well px-2.5 py-1.5 font-mono text-sm text-ink"
                 />
               </div>
               <div>
@@ -746,7 +746,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
                   step="0.5"
                   value={installerDayEur}
                   onChange={(e) => setInstallerDayEur(Number(e.target.value))}
-                  className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-2.5 py-1.5 font-mono text-sm text-ink"
+                  className="mt-1 w-full rounded-lg border border-hairline bg-well px-2.5 py-1.5 font-mono text-sm text-ink"
                 />
               </div>
               <div>
@@ -756,7 +756,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
                   step="0.5"
                   value={mealHourEur}
                   onChange={(e) => setMealHourEur(Number(e.target.value))}
-                  className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-2.5 py-1.5 font-mono text-sm text-ink"
+                  className="mt-1 w-full rounded-lg border border-hairline bg-well px-2.5 py-1.5 font-mono text-sm text-ink"
                 />
               </div>
               <div>
@@ -766,7 +766,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
                   step="5"
                   value={acomptePct}
                   onChange={(e) => setAcomptePct(Number(e.target.value))}
-                  className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-2.5 py-1.5 font-mono text-sm text-ink"
+                  className="mt-1 w-full rounded-lg border border-hairline bg-well px-2.5 py-1.5 font-mono text-sm text-ink"
                 />
               </div>
             </div>
@@ -775,7 +775,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
       </section>
 
       {/* Client Onboarding Guide */}
-      <section className="rounded-lg border border-hairline bg-white p-5">
+      <section className="rounded-2xl border border-hairline bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="flex items-center gap-2 font-heading text-base font-bold text-ink">
@@ -790,7 +790,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
             href={API_DOCS_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-canvas px-3 py-1.5 text-xs font-semibold text-ink hover:border-brand"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-well px-3 py-1.5 text-xs font-semibold text-ink hover:border-brand"
           >
             <span>Documentation API (Swagger)</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -830,7 +830,7 @@ export function SettingsPage({ onNavigate, onSettingsUpdated }: SettingsPageProp
               tab: 'rules' as NavTab,
             },
           ].map((item) => (
-            <div key={item.step} className="flex flex-col justify-between rounded-lg border border-hairline bg-canvas p-3.5">
+            <div key={item.step} className="flex flex-col justify-between rounded-lg border border-hairline bg-well p-3.5">
               <div>
                 <p className="text-xs font-bold text-ink">{item.step}</p>
                 <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">{item.desc}</p>

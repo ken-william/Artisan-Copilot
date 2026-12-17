@@ -4,25 +4,33 @@
 
 @layer base {
   body {
-    background-color: #faf9f6;
-    color: #181817;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #ffffff;
+    color: #1f1f1f;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   h1 {
-    font-family: 'Newsreader', Georgia, serif;
-    letter-spacing: -0.02em;
-    font-weight: 600;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.025em;
+    font-weight: 500;
   }
 
   h2,
   h3,
   h4 {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     letter-spacing: -0.015em;
   }
+}
+
+.gemini-hero-glow {
+  background: radial-gradient(
+    ellipse 64% 62% at 50% 35%,
+    rgba(219, 234, 254, 0.42),
+    rgba(255, 255, 255, 0) 72%
+  );
 }
 
 .tabular-nums {
@@ -31,7 +39,7 @@
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #d6d1c7 transparent;
+  scrollbar-color: #d5d8de transparent;
 }
 
 @media print {

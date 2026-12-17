@@ -95,10 +95,10 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
   }, [activeInvoice])
 
   return (
-    <div className="mx-auto max-w-[1280px] space-y-6">
+    <div className="mx-auto max-w-[1220px] space-y-6">
       <header className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-editorial text-[28px] font-semibold leading-tight tracking-tight text-ink">
+          <h1 className="text-[26px] font-medium leading-tight tracking-[-0.025em] text-ink">
             Mes tarifs &amp; factures fournisseurs
           </h1>
           <p className="mt-1 text-sm text-muted">
@@ -112,7 +112,7 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
 
       {/* Top Summary Strip */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-lg border border-hairline bg-white p-4">
+        <div className="rounded-2xl border border-hairline bg-white p-5">
           <p className="text-xs font-medium text-muted">Achats HT analysés</p>
           <p className="mt-2 font-mono text-[22px] font-semibold text-ink tabular-nums">
             {fmtEur(summary.totalHt, 0)}
@@ -120,7 +120,7 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
           <p className="mt-1 text-xs text-muted">{invoices.length} factures fournisseurs contrôlées</p>
         </div>
 
-        <div className="rounded-lg border border-hairline bg-white p-4">
+        <div className="rounded-2xl border border-hairline bg-white p-5">
           <p className="text-xs font-medium text-muted">Lignes en dérive tarifaire</p>
           <p className="mt-2 font-mono text-[22px] font-semibold text-amber-800 tabular-nums">
             {summary.driftedCount}
@@ -128,7 +128,7 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
           <p className="mt-1 text-xs text-muted">Hausse &gt; +1,0 % vs tarif Bruno</p>
         </div>
 
-        <div className="rounded-lg border border-hairline bg-white p-4">
+        <div className="rounded-2xl border border-hairline bg-white p-5">
           <p className="text-xs font-medium text-muted">Plus forte hausse détectée</p>
           <p className="mt-2 font-mono text-[22px] font-semibold text-red-700 tabular-nums">
             {summary.topLine ? `+${summary.topLine.drift_pct.toFixed(1).replace('.', ',')} %` : '—'}
@@ -140,7 +140,7 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
           </p>
         </div>
 
-        <div className="rounded-lg border border-hairline bg-white p-4">
+        <div className="rounded-2xl border border-hairline bg-white p-5">
           <p className="text-xs font-medium text-muted">Accords fournisseurs</p>
           <p className="mt-2 font-mono text-[22px] font-semibold text-ink tabular-nums">
             {summary.activeAgr} actifs · {summary.expiredAgr} expiré
@@ -156,39 +156,39 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left 7 cols: Filters + Invoices + Agreements */}
         <div className="space-y-6 lg:col-span-7">
-          <div className="overflow-hidden rounded-lg border border-hairline bg-white">
+          <div className="overflow-hidden rounded-2xl border border-hairline bg-white">
             <div className="flex flex-col gap-3 border-b border-hairline px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2">
                 <Receipt className="h-4 w-4 text-brand" />
-                <h2 className="font-heading text-base font-bold text-ink">
+                <h2 className="text-base font-semibold text-ink">
                   Factures analysées ({filteredInvoices.length})
                 </h2>
               </div>
 
               <div className="relative">
-                <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-muted" />
+                <Search className="pointer-events-none absolute left-3 top-2 h-3.5 w-3.5 text-muted" />
                 <input
                   id="search-invoices-input"
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Facture, fournisseur, réf..."
-                  className="w-56 rounded-lg border border-hairline bg-canvas py-1.5 pl-8 pr-3 text-xs text-ink placeholder:text-muted/80 focus:border-brand focus:bg-white focus:outline-none"
+                  className="w-56 rounded-full border border-hairline bg-well py-1.5 pl-8 pr-3 text-xs text-ink placeholder:text-muted/80 focus:border-ink/30 focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             {/* Filters Bar */}
-            <div className="space-y-2 border-b border-hairline bg-canvas/50 px-5 py-3">
+            <div className="space-y-2 border-b border-hairline bg-well/60 px-5 py-3">
               <div className="flex flex-wrap gap-1.5">
                 {suppliers.map((sup) => (
                   <button
                     key={sup}
                     type="button"
                     onClick={() => setSupplierFilter(sup)}
-                    className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${
+                    className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                       supplierFilter === sup
-                        ? 'bg-sidebar text-white'
+                        ? 'bg-ink text-white'
                         : 'bg-white text-muted hover:text-ink'
                     }`}
                   >
@@ -209,9 +209,9 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
                     key={key}
                     type="button"
                     onClick={() => setDriftFilter(key)}
-                    className={`rounded-md border px-2.5 py-0.5 text-[11px] font-medium transition ${
+                    className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
                       driftFilter === key
-                        ? 'border-brand bg-brand-soft text-brand'
+                        ? 'border-brand/40 bg-brand-soft text-brand'
                         : 'border-hairline bg-white text-muted hover:text-ink'
                     }`}
                   >
@@ -237,16 +237,16 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
                       onClick={() => setSelectedNum(inv.invoice_number)}
                       className={`flex w-full items-center justify-between gap-3 border-l-2 px-5 py-3.5 text-left transition ${
                         selected
-                          ? 'border-brand bg-brand-soft/50'
-                          : 'border-transparent hover:bg-canvas'
+                          ? 'border-brand bg-well'
+                          : 'border-transparent hover:bg-well/50'
                       }`}
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-xs font-semibold text-ink">
+                          <span className="font-mono text-xs font-medium text-ink">
                             {inv.invoice_number}
                           </span>
-                          <span className="text-sm font-semibold text-ink">{inv.supplier}</span>
+                          <span className="text-sm font-medium text-ink">{inv.supplier}</span>
                         </div>
                         <p className="mt-0.5 text-xs text-muted">
                           {inv.invoice_date} · {inv.payment_note || 'À régler'}
@@ -258,7 +258,7 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
                           {fmtEur(inv.total_ht)} HT
                         </p>
                         <span
-                          className={`mt-1 inline-block rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold ${
+                          className={`mt-1 inline-block rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium ${
                             inv.max_drift_pct >= 5
                               ? 'bg-red-50 text-red-700'
                               : inv.max_drift_pct > 1
@@ -278,8 +278,8 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
           </div>
 
           {/* Supplier Agreements */}
-          <div className="rounded-lg border border-hairline bg-white p-5">
-            <h2 className="font-heading text-base font-bold text-ink">
+          <div className="rounded-2xl border border-hairline bg-white p-5">
+            <h2 className="text-base font-semibold text-ink">
               Accords-cadres fournisseurs ({agreements.length})
             </h2>
             <p className="mt-0.5 text-xs text-muted">
@@ -293,23 +293,23 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
                 return (
                   <div
                     key={a.id}
-                    className={`rounded-lg border p-3.5 ${
+                    className={`rounded-xl border p-3.5 ${
                       !a.active
-                        ? 'border-red-200 bg-red-50/70'
+                        ? 'border-red-200 bg-red-50/60'
                         : expiringSoon
-                          ? 'border-amber-200 bg-amber-50/50'
-                          : 'border-hairline bg-canvas'
+                          ? 'border-amber-200 bg-amber-50/40'
+                          : 'border-hairline bg-well'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-sm font-bold text-ink">{a.supplier}</p>
+                        <p className="text-sm font-semibold text-ink">{a.supplier}</p>
                         <p className="mt-0.5 text-xs text-muted">
                           {a.active ? `Remise -${a.discount_pct} %` : 'Hors accord · 0 %'}
                         </p>
                       </div>
                       <span
-                        className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold ${
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
                           !a.active
                             ? 'bg-red-100 text-red-700'
                             : expiringSoon
@@ -327,7 +327,7 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
                     </div>
                     {a.note && <p className="mt-2 text-[11px] text-muted">{a.note}</p>}
                     {expiringSoon && (
-                      <p className="mt-1.5 text-[11px] font-semibold text-amber-800">
+                      <p className="mt-1.5 text-[11px] font-medium text-amber-800">
                         À renégocier sous {days} j
                       </p>
                     )}
@@ -340,7 +340,7 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
 
         {/* Right 5 cols: Detailed Margin Control Panel */}
         <div className="lg:col-span-5">
-          <div className="sticky top-6 rounded-lg border border-hairline bg-white p-5">
+          <div className="sticky top-6 rounded-2xl border border-hairline bg-white p-5">
             {!activeInvoice ? (
               <p className="py-8 text-center text-sm text-muted">
                 Sélectionnez une facture pour contrôler les écarts ligne par ligne.
@@ -350,7 +350,7 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
                 <div className="border-b border-hairline pb-4">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h2 className="font-heading text-base font-bold text-ink">
+                      <h2 className="text-base font-semibold text-ink">
                         Contrôle marge · {activeInvoice.invoice_number}
                       </h2>
                       <p className="mt-0.5 text-xs text-muted">
@@ -363,13 +363,13 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
                     </span>
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between rounded-md border border-hairline bg-canvas px-3 py-2 text-xs">
+                  <div className="mt-3 flex items-center justify-between rounded-xl border border-hairline bg-well px-3.5 py-2.5 text-xs">
                     <span className="inline-flex items-center gap-1.5 text-muted">
                       <TrendingUp className="h-3.5 w-3.5 text-brand" />
                       Surcoût détecté vs tarif Bruno
                     </span>
                     <span
-                      className={`font-mono font-bold tabular-nums ${
+                      className={`font-mono font-semibold tabular-nums ${
                         activeInvoiceOvercost > 0 ? 'text-red-700' : 'text-emerald-700'
                       }`}
                     >
@@ -390,17 +390,17 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
                     return (
                       <div
                         key={`${ln.canonical_ref}-${idx}`}
-                        className="rounded-lg border border-hairline bg-canvas p-3.5"
+                        className="rounded-xl border border-hairline bg-well p-3.5"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <span className="text-sm font-semibold text-ink">{ln.designation}</span>
+                            <span className="text-sm font-medium text-ink">{ln.designation}</span>
                             <p className="font-mono text-[11px] text-muted">
                               {ln.canonical_ref} · Qté {ln.quantity}
                             </p>
                           </div>
                           <span
-                            className={`shrink-0 rounded-md px-2 py-0.5 font-mono text-xs font-semibold ${
+                            className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-xs font-medium ${
                               ln.drift_pct === null
                                 ? 'bg-stone-200 text-stone-700'
                                 : drift >= 5
@@ -419,14 +419,14 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
                         <div className="mt-2.5 grid grid-cols-3 gap-2 text-xs">
                           <div>
                             <p className="text-muted">Tarif Bruno</p>
-                            <p className="font-mono font-semibold text-ink tabular-nums">
+                            <p className="font-mono font-medium text-ink tabular-nums">
                               {ln.bruno_pu_ht === null ? '—' : fmtEur(ln.bruno_pu_ht)}
                             </p>
                           </div>
                           <div>
                             <p className="text-muted">Facturé</p>
                             <p
-                              className={`font-mono font-semibold tabular-nums ${
+                              className={`font-mono font-medium tabular-nums ${
                                 drift > 1 ? 'text-red-700' : 'text-ink'
                               }`}
                             >
@@ -436,7 +436,7 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
                           <div className="text-right">
                             <p className="text-muted">Impact ligne</p>
                             <p
-                              className={`font-mono font-semibold tabular-nums ${
+                              className={`font-mono font-medium tabular-nums ${
                                 lineEuroImpact !== null && lineEuroImpact > 0
                                   ? 'text-red-700'
                                   : 'text-ink'
@@ -449,20 +449,20 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
                           </div>
                         </div>
 
-                        <div className="mt-2.5 space-y-1.5 rounded-md border border-hairline bg-white px-2.5 py-2 text-[11px]">
+                        <div className="mt-2.5 space-y-1.5 rounded-lg border border-hairline bg-white px-2.5 py-2 text-[11px]">
                           <div className="flex items-center justify-between">
                             <span className="inline-flex items-center gap-1 font-medium text-ink">
                               <AlertCircle className="h-3.5 w-3.5 text-brand" />
                               Marge réelle estimée
                             </span>
-                            <span className="font-mono font-bold text-ink tabular-nums">
+                            <span className="font-mono font-semibold text-ink tabular-nums">
                               {marginVal === null
                                 ? 'Non disponible'
                                 : `${marginVal.toFixed(1).replace('.', ',')} %`}
                             </span>
                           </div>
                           {marginVal !== null && (
-                            <div className="h-1.5 w-full overflow-hidden rounded-full bg-canvas">
+                            <div className="h-1.5 w-full overflow-hidden rounded-full bg-well">
                               <div
                                 className={`h-full rounded-full ${
                                   marginVal >= 38
