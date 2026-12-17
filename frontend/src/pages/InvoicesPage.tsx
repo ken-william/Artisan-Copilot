@@ -117,14 +117,16 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-semibold text-ink">{ln.designation}</span>
                       <span className="font-mono text-xs font-semibold text-red-700">
-                        {ln.drift_pct > 0 ? '+' : ''}{ln.drift_pct.toFixed(1).replace('.', ',')} %
+                        {ln.drift_pct === null
+                          ? 'N/D'
+                          : `${ln.drift_pct > 0 ? '+' : ''}${ln.drift_pct.toFixed(1).replace('.', ',')} %`}
                       </span>
                     </div>
                     <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
                       <div>
                         <p className="text-muted">Tarif Bruno</p>
                         <p className="font-mono font-semibold text-ink">
-                          {ln.bruno_pu_ht.toFixed(2).replace('.', ',')} €
+                          {ln.bruno_pu_ht === null ? 'Non référencé' : `${ln.bruno_pu_ht.toFixed(2).replace('.', ',')} €`}
                         </p>
                       </div>
                       <div>
@@ -137,7 +139,10 @@ export function InvoicesPage({ invoices, agreements }: InvoicesPageProps) {
                     <div className="mt-2.5 flex items-center gap-1.5 rounded bg-amber-50 px-2.5 py-1.5 text-[11px] font-medium text-amber-900">
                       <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                       <span>
-                        Marge réelle estimée : {ln.real_margin_pct.toFixed(1).replace('.', ',')} % (au lieu de 38,0 %)
+                        Marge réelle estimée :{' '}
+                        {ln.real_margin_pct === null
+                          ? 'N/D'
+                          : `${ln.real_margin_pct.toFixed(1).replace('.', ',')} % (au lieu de 38,0 %)`}
                       </span>
                     </div>
                   </div>

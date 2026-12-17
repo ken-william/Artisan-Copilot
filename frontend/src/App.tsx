@@ -28,6 +28,8 @@ import { RulesPage } from './pages/RulesPage'
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('home')
+  const [quotesView, setQuotesView] = useState<'atelier' | 'list'>('list')
+  const [quotesLaunchKey, setQuotesLaunchKey] = useState(0)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mode, setMode] = useState<DataSourceMode>('demo')
 
@@ -41,6 +43,20 @@ export default function App() {
   const [okfRules, setOkfRules] = useState(OKF_RULES)
   const [okfAgreements, setOkfAgreements] = useState(OKF_AGREEMENTS)
   const [cypher, setCypher] = useState(generateSnapshotCypher())
+
+  function handleSelectTab(tab: NavTab) {
+    if (tab === 'quotes') {
+      setQuotesView('list')
+      setQuotesLaunchKey((k) => k + 1)
+    }
+    setActiveTab(tab)
+  }
+
+  function handleOpenNewQuote() {
+    setQuotesView('atelier')
+    setQuotesLaunchKey((k) => k + 1)
+    setActiveTab('quotes')
+  }
 
   useEffect(() => {
     void (async () => {
@@ -68,7 +84,7 @@ export default function App() {
     <div className="flex min-h-screen bg-canvas text-ink">
       <Sidebar
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={handleSelectTab}
         mode={mode}
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
@@ -76,7 +92,7 @@ export default function App() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile header bar */}
-        <div className="flex items-center justify-between border-b border-hairline bg-white px-4 py-3 lg:hidden">
+        <div className="flex items-center justify-between border-b border-hairline bg-white px-4 py-3 print:hidden lg:hidden">
           <div className="flex items-center gap-2">
             <span className="font-heading text-base font-bold text-brand">AM</span>
             <span className="font-heading text-sm font-semibold text-ink">Les Ateliers Michel</span>
@@ -93,9 +109,21 @@ export default function App() {
 
         <main className="flex-1 px-4 py-6 sm:px-8 lg:py-8">
           {activeTab === 'home' && (
-            <HomePage kpis={kpis} alerts={alerts} onNavigate={setActiveTab} />
+            <HomePage
+              kpis={kpis}
+              alerts={alerts}
+              onNavigate={handleSelectTab}
+              onNewQuote={handleOpenNewQuote}
+            />
           )}
-          {activeTab === 'quotes' && <QuotesPage quotes={quotes} />}
+          {activeTab === 'quotes' && (
+            <QuotesPage
+              quotes={quotes}
+              products={okfProducts}
+              initialView={quotesView}
+              launchKey={quotesLaunchKey}
+            />
+          )}
           {activeTab === 'sites' && <SitesPage installations={installations} />}
           {activeTab === 'invoices' && (
             <InvoicesPage invoices={invoices} agreements={okfAgreements} />
