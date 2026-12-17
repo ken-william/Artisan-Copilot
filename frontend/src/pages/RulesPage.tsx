@@ -249,11 +249,11 @@ export function RulesPage({
   }
 
   return (
-    <div className="mx-auto max-w-[1280px] space-y-6">
+    <div className="mx-auto max-w-[1220px] space-y-6">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-editorial text-[28px] font-semibold leading-tight tracking-tight text-ink">
+            <h1 className="text-[26px] font-medium leading-tight tracking-[-0.025em] text-ink">
               Règles métier &amp; gouvernance OKF
             </h1>
             <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
@@ -267,13 +267,13 @@ export function RulesPage({
         </div>
 
         {/* Toggle Vue Simple vs Éditer vs Mode Expert */}
-        <div className="inline-flex flex-wrap rounded-lg border border-hairline bg-white p-1">
+        <div className="inline-flex flex-wrap rounded-2xl border border-hairline bg-white p-1">
           <button
             id="btn-vue-simple"
             type="button"
             onClick={() => setTabMode('simple')}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
-              tabMode === 'simple' ? 'bg-sidebar text-white' : 'text-muted hover:text-ink'
+              tabMode === 'simple' ? 'bg-ink text-white' : 'text-muted hover:text-ink'
             }`}
           >
             <Eye className="h-3.5 w-3.5" />
@@ -287,7 +287,7 @@ export function RulesPage({
               setTabMode('editor')
             }}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
-              tabMode === 'editor' ? 'bg-brand text-white' : 'text-muted hover:text-ink'
+              tabMode === 'editor' ? 'bg-brand-soft text-brand' : 'text-muted hover:text-ink'
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -298,7 +298,7 @@ export function RulesPage({
             type="button"
             onClick={() => setTabMode('expert')}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
-              tabMode === 'expert' ? 'bg-sidebar text-white' : 'text-muted hover:text-ink'
+              tabMode === 'expert' ? 'bg-ink text-white' : 'text-muted hover:text-ink'
             }`}
           >
             <Code2 className="h-3.5 w-3.5" />
@@ -309,7 +309,7 @@ export function RulesPage({
 
       {/* Interactive RGE / TVA Simulator */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-lg border border-hairline bg-white p-5 lg:col-span-5">
+        <div className="rounded-2xl border border-hairline bg-white p-5 lg:col-span-5">
           <h2 className="font-heading text-base font-bold text-ink">
             Simulateur d&apos;éligibilité TVA &amp; RGE
           </h2>
@@ -326,7 +326,7 @@ export function RulesPage({
                 id="okf-product-select"
                 value={selectedProductId}
                 onChange={(e) => setSelectedProductId(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-hairline bg-well px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none"
               >
                 {products.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -363,7 +363,7 @@ export function RulesPage({
         </div>
 
         {/* Live Decision Output */}
-        <div className="rounded-lg border border-hairline bg-white p-5 lg:col-span-7">
+        <div className="rounded-2xl border border-hairline bg-white p-5 lg:col-span-7">
           <div className="flex items-center justify-between">
             <h2 className="font-heading text-base font-bold text-ink">
               Chaîne de décision déterministe
@@ -387,7 +387,7 @@ export function RulesPage({
           {resolution && (
             <div className="mt-4 space-y-3">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div className="rounded-lg border border-hairline bg-canvas p-3">
+                <div className="rounded-lg border border-hairline bg-well p-3">
                   <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
                     1. Contexte
                   </p>
@@ -395,7 +395,7 @@ export function RulesPage({
                     {commercialLocal ? 'Local pro' : over2Years ? 'Logement > 2 ans' : 'Logement neuf'}
                   </p>
                 </div>
-                <div className="rounded-lg border border-hairline bg-canvas p-3">
+                <div className="rounded-lg border border-hairline bg-well p-3">
                   <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
                     2. Critère RGE
                   </p>
@@ -413,7 +413,7 @@ export function RulesPage({
                     )}
                   </p>
                 </div>
-                <div className="rounded-lg border border-hairline bg-canvas p-3">
+                <div className="rounded-lg border border-hairline bg-well p-3">
                   <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
                     3. Accord fournisseur
                   </p>
@@ -432,7 +432,7 @@ export function RulesPage({
                 </div>
               ))}
 
-              <div className="rounded-lg border border-hairline bg-canvas p-3.5 text-xs">
+              <div className="rounded-lg border border-hairline bg-well p-3.5 text-xs">
                 <p className="font-semibold text-ink">Mention légale obligatoire sur le devis :</p>
                 <p className="mt-1 text-muted">{resolution.rge_tva.mandatory_mention}</p>
                 <p className="mt-2 font-mono text-[11px] text-muted">
@@ -452,7 +452,7 @@ export function RulesPage({
               <strong>Gouvernance dynamique :</strong> chaque modification met à jour la fiche OKF dans{' '}
               <code className="font-mono">data/okf/</code> et recharge immédiatement le graphe, le simulateur et le moteur de devis — sans aucune ligne de code à modifier.
             </p>
-            <div className="inline-flex rounded-lg border border-hairline bg-white p-0.5">
+            <div className="inline-flex rounded-2xl border border-hairline bg-white p-0.5">
               <button
                 id="subtab-edit-rules"
                 type="button"
@@ -461,7 +461,7 @@ export function RulesPage({
                   setFeedback(null)
                 }}
                 className={`rounded-md px-3 py-1 text-xs font-semibold transition ${
-                  editorSection === 'rules' ? 'bg-sidebar text-white' : 'text-muted hover:text-ink'
+                  editorSection === 'rules' ? 'bg-ink text-white' : 'text-muted hover:text-ink'
                 }`}
               >
                 Règles RGE &amp; TVA ({rules.length})
@@ -474,7 +474,7 @@ export function RulesPage({
                   setFeedback(null)
                 }}
                 className={`rounded-md px-3 py-1 text-xs font-semibold transition ${
-                  editorSection === 'agreements' ? 'bg-sidebar text-white' : 'text-muted hover:text-ink'
+                  editorSection === 'agreements' ? 'bg-ink text-white' : 'text-muted hover:text-ink'
                 }`}
               >
                 Accords fournisseurs ({agreements.length})
@@ -487,7 +487,7 @@ export function RulesPage({
                   setFeedback(null)
                 }}
                 className={`rounded-md px-3 py-1 text-xs font-semibold transition ${
-                  editorSection === 'products' ? 'bg-sidebar text-white' : 'text-muted hover:text-ink'
+                  editorSection === 'products' ? 'bg-ink text-white' : 'text-muted hover:text-ink'
                 }`}
               >
                 Produits catalogue ({products.length})
@@ -509,7 +509,7 @@ export function RulesPage({
 
           {editorSection === 'rules' && (
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <div className="rounded-lg border border-hairline bg-white p-4 lg:col-span-4">
+              <div className="rounded-2xl border border-hairline bg-white p-4 lg:col-span-4">
                 <div className="flex items-center justify-between">
                   <h3 className="font-heading text-sm font-bold text-ink">Fiches règles</h3>
                   <button
@@ -520,7 +520,7 @@ export function RulesPage({
                       setRuleForm(emptyRule())
                       setFeedback(null)
                     }}
-                    className="inline-flex items-center gap-1 rounded-md border border-hairline bg-canvas px-2.5 py-1 text-xs font-semibold text-ink hover:border-brand"
+                    className="inline-flex items-center gap-1 rounded-md border border-hairline bg-well px-2.5 py-1 text-xs font-semibold text-ink hover:border-brand"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Nouvelle règle</span>
@@ -541,7 +541,7 @@ export function RulesPage({
                         className={`flex w-full items-center justify-between rounded-md border px-3 py-2 text-left text-xs transition ${
                           selected
                             ? 'border-brand bg-brand-soft/70 text-ink'
-                            : 'border-hairline bg-canvas text-ink hover:bg-white'
+                            : 'border-hairline bg-well text-ink hover:bg-white'
                         }`}
                       >
                         <div className="min-w-0 pr-2">
@@ -557,7 +557,7 @@ export function RulesPage({
                 </div>
               </div>
 
-              <div className="rounded-lg border border-hairline bg-white p-5 lg:col-span-8">
+              <div className="rounded-2xl border border-hairline bg-white p-5 lg:col-span-8">
                 <div className="flex items-center justify-between border-b border-hairline pb-3">
                   <div>
                     <h3 className="font-heading text-base font-bold text-ink">
@@ -572,7 +572,7 @@ export function RulesPage({
                     type="button"
                     disabled={saving}
                     onClick={() => void handleSaveRule()}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-hover disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-brand disabled:opacity-60"
                   >
                     {saving ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
                     <span>Enregistrer &amp; recharger le graphe</span>
@@ -587,7 +587,7 @@ export function RulesPage({
                       value={ruleForm.id}
                       disabled={!isNewRule}
                       onChange={(e) => setRuleForm({ ...ruleForm, id: e.target.value.toUpperCase() })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-xs text-ink disabled:opacity-70"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 font-mono text-xs text-ink disabled:opacity-70"
                     />
                   </div>
                   <div>
@@ -595,7 +595,7 @@ export function RulesPage({
                     <select
                       value={ruleForm.kind || 'eligibility'}
                       onChange={(e) => setRuleForm({ ...ruleForm, kind: e.target.value })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-xs text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 text-xs text-ink"
                     >
                       <option value="eligibility">Éligibilité RGE (seuil thermique)</option>
                       <option value="majoration">Majoration de chantier (pose %)</option>
@@ -610,7 +610,7 @@ export function RulesPage({
                       type="text"
                       value={ruleForm.category_rule}
                       onChange={(e) => setRuleForm({ ...ruleForm, category_rule: e.target.value })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-sm text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 text-sm text-ink"
                     />
                   </div>
 
@@ -622,7 +622,7 @@ export function RulesPage({
                       step="0.1"
                       value={ruleForm.tva_rate}
                       onChange={(e) => setRuleForm({ ...ruleForm, tva_rate: Number(e.target.value) })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 font-mono text-sm text-ink"
                     />
                   </div>
                   <div>
@@ -634,7 +634,7 @@ export function RulesPage({
                       onChange={(e) =>
                         setRuleForm({ ...ruleForm, labor_surcharge_pct: Number(e.target.value) })
                       }
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 font-mono text-sm text-ink"
                     />
                   </div>
 
@@ -644,7 +644,7 @@ export function RulesPage({
                       <select
                         value={ruleForm.perf_kind || ''}
                         onChange={(e) => setRuleForm({ ...ruleForm, perf_kind: e.target.value })}
-                        className="rounded-lg border border-hairline bg-canvas px-2.5 py-2 text-xs text-ink"
+                        className="rounded-lg border border-hairline bg-well px-2.5 py-2 text-xs text-ink"
                       >
                         <option value="">Aucun</option>
                         <option value="Uw">Uw</option>
@@ -654,7 +654,7 @@ export function RulesPage({
                       <select
                         value={ruleForm.perf_op || ''}
                         onChange={(e) => setRuleForm({ ...ruleForm, perf_op: e.target.value })}
-                        className="rounded-lg border border-hairline bg-canvas px-2.5 py-2 font-mono text-xs text-ink"
+                        className="rounded-lg border border-hairline bg-well px-2.5 py-2 font-mono text-xs text-ink"
                       >
                         <option value="">—</option>
                         <option value="<=">&lt;=</option>
@@ -675,7 +675,7 @@ export function RulesPage({
                           perf_threshold: e.target.value === '' ? null : Number(e.target.value),
                         })
                       }
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 font-mono text-sm text-ink"
                     />
                   </div>
 
@@ -692,7 +692,7 @@ export function RulesPage({
                             className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
                               active
                                 ? 'border-brand bg-brand-soft text-brand'
-                                : 'border-hairline bg-canvas text-muted hover:text-ink'
+                                : 'border-hairline bg-well text-muted hover:text-ink'
                             }`}
                           >
                             {cat}
@@ -708,7 +708,7 @@ export function RulesPage({
                       type="text"
                       value={ruleForm.trigger_condition}
                       onChange={(e) => setRuleForm({ ...ruleForm, trigger_condition: e.target.value })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-xs text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 text-xs text-ink"
                     />
                   </div>
 
@@ -718,7 +718,7 @@ export function RulesPage({
                       type="text"
                       value={ruleForm.mandatory_mention}
                       onChange={(e) => setRuleForm({ ...ruleForm, mandatory_mention: e.target.value })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-xs text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 text-xs text-ink"
                     />
                   </div>
 
@@ -728,7 +728,7 @@ export function RulesPage({
                       type="text"
                       value={ruleForm.regulatory_source}
                       onChange={(e) => setRuleForm({ ...ruleForm, regulatory_source: e.target.value })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-xs text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 text-xs text-ink"
                     />
                   </div>
                 </div>
@@ -738,7 +738,7 @@ export function RulesPage({
 
           {editorSection === 'agreements' && (
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <div className="rounded-lg border border-hairline bg-white p-4 lg:col-span-4">
+              <div className="rounded-2xl border border-hairline bg-white p-4 lg:col-span-4">
                 <div className="flex items-center justify-between">
                   <h3 className="font-heading text-sm font-bold text-ink">Accords fournisseurs</h3>
                   <button
@@ -749,7 +749,7 @@ export function RulesPage({
                       setAgreementForm(emptyAgreement())
                       setFeedback(null)
                     }}
-                    className="inline-flex items-center gap-1 rounded-md border border-hairline bg-canvas px-2.5 py-1 text-xs font-semibold text-ink hover:border-brand"
+                    className="inline-flex items-center gap-1 rounded-md border border-hairline bg-well px-2.5 py-1 text-xs font-semibold text-ink hover:border-brand"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Nouvel accord</span>
@@ -770,7 +770,7 @@ export function RulesPage({
                         className={`flex w-full items-center justify-between rounded-md border px-3 py-2.5 text-left text-xs transition ${
                           selected
                             ? 'border-brand bg-brand-soft/70 text-ink'
-                            : 'border-hairline bg-canvas text-ink hover:bg-white'
+                            : 'border-hairline bg-well text-ink hover:bg-white'
                         }`}
                       >
                         <div>
@@ -790,7 +790,7 @@ export function RulesPage({
                 </div>
               </div>
 
-              <div className="rounded-lg border border-hairline bg-white p-5 lg:col-span-8">
+              <div className="rounded-2xl border border-hairline bg-white p-5 lg:col-span-8">
                 <div className="flex items-center justify-between border-b border-hairline pb-3">
                   <div>
                     <h3 className="font-heading text-base font-bold text-ink">
@@ -805,7 +805,7 @@ export function RulesPage({
                     type="button"
                     disabled={saving}
                     onClick={() => void handleSaveAgreement()}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-hover disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-brand disabled:opacity-60"
                   >
                     {saving ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
                     <span>Enregistrer l&apos;accord</span>
@@ -819,7 +819,7 @@ export function RulesPage({
                       type="text"
                       value={agreementForm.supplier}
                       onChange={(e) => setAgreementForm({ ...agreementForm, supplier: e.target.value })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-sm text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 text-sm text-ink"
                     />
                   </div>
                   <div>
@@ -829,7 +829,7 @@ export function RulesPage({
                       value={agreementForm.id}
                       disabled={!isNewAgreement}
                       onChange={(e) => setAgreementForm({ ...agreementForm, id: e.target.value })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-xs text-ink disabled:opacity-70"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 font-mono text-xs text-ink disabled:opacity-70"
                     />
                   </div>
 
@@ -842,7 +842,7 @@ export function RulesPage({
                       onChange={(e) =>
                         setAgreementForm({ ...agreementForm, discount_pct: Number(e.target.value) })
                       }
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 font-mono text-sm text-ink"
                     />
                   </div>
                   <div>
@@ -851,12 +851,12 @@ export function RulesPage({
                       type="text"
                       value={agreementForm.end_date}
                       onChange={(e) => setAgreementForm({ ...agreementForm, end_date: e.target.value })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 font-mono text-sm text-ink"
                     />
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-hairline bg-canvas px-3.5 py-2.5 text-sm font-medium text-ink">
+                    <label className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-hairline bg-well px-3.5 py-2.5 text-sm font-medium text-ink">
                       <input
                         id="chk-agreement-active"
                         type="checkbox"
@@ -876,7 +876,7 @@ export function RulesPage({
                       type="text"
                       value={agreementForm.note}
                       onChange={(e) => setAgreementForm({ ...agreementForm, note: e.target.value })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-xs text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 text-xs text-ink"
                     />
                   </div>
                 </div>
@@ -886,7 +886,7 @@ export function RulesPage({
 
           {editorSection === 'products' && (
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <div className="rounded-lg border border-hairline bg-white p-4 lg:col-span-4">
+              <div className="rounded-2xl border border-hairline bg-white p-4 lg:col-span-4">
                 <div className="flex items-center justify-between">
                   <h3 className="font-heading text-sm font-bold text-ink">Catalogue produits</h3>
                   <button
@@ -897,7 +897,7 @@ export function RulesPage({
                       setProductForm(emptyProduct())
                       setFeedback(null)
                     }}
-                    className="inline-flex items-center gap-1 rounded-md border border-hairline bg-canvas px-2.5 py-1 text-xs font-semibold text-ink hover:border-brand"
+                    className="inline-flex items-center gap-1 rounded-md border border-hairline bg-well px-2.5 py-1 text-xs font-semibold text-ink hover:border-brand"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Nouveau produit</span>
@@ -918,7 +918,7 @@ export function RulesPage({
                         className={`flex w-full items-center justify-between rounded-md border px-3 py-2 text-left text-xs transition ${
                           selected
                             ? 'border-brand bg-brand-soft/70 text-ink'
-                            : 'border-hairline bg-canvas text-ink hover:bg-white'
+                            : 'border-hairline bg-well text-ink hover:bg-white'
                         }`}
                       >
                         <div className="min-w-0 pr-2">
@@ -934,7 +934,7 @@ export function RulesPage({
                 </div>
               </div>
 
-              <div className="rounded-lg border border-hairline bg-white p-5 lg:col-span-8">
+              <div className="rounded-2xl border border-hairline bg-white p-5 lg:col-span-8">
                 <div className="flex items-center justify-between border-b border-hairline pb-3">
                   <div>
                     <h3 className="font-heading text-base font-bold text-ink">
@@ -949,7 +949,7 @@ export function RulesPage({
                     type="button"
                     disabled={saving}
                     onClick={() => void handleSaveProduct()}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-hover disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-brand disabled:opacity-60"
                   >
                     {saving ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
                     <span>Enregistrer le produit</span>
@@ -964,7 +964,7 @@ export function RulesPage({
                       value={productForm.id}
                       disabled={!isNewProduct}
                       onChange={(e) => setProductForm({ ...productForm, id: e.target.value.toUpperCase() })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-xs text-ink disabled:opacity-70"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 font-mono text-xs text-ink disabled:opacity-70"
                     />
                   </div>
                   <div>
@@ -972,7 +972,7 @@ export function RulesPage({
                     <select
                       value={productForm.category}
                       onChange={(e) => setProductForm({ ...productForm, category: e.target.value })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-xs text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 text-xs text-ink"
                     >
                       {PRODUCT_CATEGORIES.map((c) => (
                         <option key={c} value={c}>
@@ -987,7 +987,7 @@ export function RulesPage({
                       type="text"
                       value={productForm.supplier}
                       onChange={(e) => setProductForm({ ...productForm, supplier: e.target.value })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-xs text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 text-xs text-ink"
                     />
                   </div>
 
@@ -997,7 +997,7 @@ export function RulesPage({
                       type="text"
                       value={productForm.designation}
                       onChange={(e) => setProductForm({ ...productForm, designation: e.target.value })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-sm text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 text-sm text-ink"
                     />
                   </div>
                   <div>
@@ -1008,7 +1008,7 @@ export function RulesPage({
                       onChange={(e) =>
                         setProductForm({ ...productForm, standard_dimensions: e.target.value })
                       }
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-xs text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 text-xs text-ink"
                     />
                   </div>
 
@@ -1026,7 +1026,7 @@ export function RulesPage({
                           sale_price_ht: Math.round(pa * productForm.margin_coeff * 100) / 100,
                         })
                       }}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 font-mono text-sm text-ink"
                     />
                   </div>
                   <div>
@@ -1043,7 +1043,7 @@ export function RulesPage({
                           sale_price_ht: Math.round(productForm.purchase_price_ht * coeff * 100) / 100,
                         })
                       }}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 font-mono text-sm text-ink"
                     />
                   </div>
                   <div>
@@ -1053,7 +1053,7 @@ export function RulesPage({
                       step="1"
                       value={productForm.sale_price_ht}
                       onChange={(e) => setProductForm({ ...productForm, sale_price_ht: Number(e.target.value) })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 font-mono text-sm text-ink"
                     />
                   </div>
 
@@ -1064,7 +1064,7 @@ export function RulesPage({
                       step="0.5"
                       value={productForm.install_hours}
                       onChange={(e) => setProductForm({ ...productForm, install_hours: Number(e.target.value) })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 font-mono text-sm text-ink"
                     />
                   </div>
                   <div>
@@ -1074,7 +1074,7 @@ export function RulesPage({
                       step="1"
                       value={productForm.hourly_rate_ht}
                       onChange={(e) => setProductForm({ ...productForm, hourly_rate_ht: Number(e.target.value) })}
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 font-mono text-sm text-ink"
                     />
                   </div>
                   <div>
@@ -1089,7 +1089,7 @@ export function RulesPage({
                           uw_or_delta_r: e.target.value === '' ? null : Number(e.target.value),
                         })
                       }
-                      className="mt-1 w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-sm text-ink"
+                      className="mt-1 w-full rounded-lg border border-hairline bg-well px-3 py-2 font-mono text-sm text-ink"
                     />
                   </div>
                 </div>
@@ -1099,7 +1099,7 @@ export function RulesPage({
         </section>
       ) : tabMode === 'expert' ? (
         /* Mode Expert: Cypher Neo4j Seed */
-        <section className="rounded-lg border border-hairline bg-white p-5">
+        <section className="rounded-2xl border border-hairline bg-white p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-heading text-base font-bold text-ink">
@@ -1118,14 +1118,14 @@ export function RulesPage({
               <span>{copiedCypher ? 'Copié !' : 'Copier Cypher'}</span>
             </button>
           </div>
-          <pre className="mt-4 max-h-80 overflow-x-auto rounded-lg bg-sidebar p-4 font-mono text-xs leading-relaxed text-stone-100">
+          <pre className="mt-4 max-h-80 overflow-x-auto rounded-lg bg-ink p-4 font-mono text-xs leading-relaxed text-stone-100">
             {cypher}
           </pre>
         </section>
       ) : (
         /* Vue Simple: OKF Rules & Supplier Agreements */
         <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="rounded-lg border border-hairline bg-white p-5 lg:col-span-8">
+          <div className="rounded-2xl border border-hairline bg-white p-5 lg:col-span-8">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-heading text-base font-bold text-ink">
                 Catalogue des {rules.length} règles fiscales &amp; RGE (OKF)
@@ -1149,7 +1149,7 @@ export function RulesPage({
                       {r.id} · {r.category_rule}
                     </span>
                     <div className="flex items-center gap-2">
-                      <span className="shrink-0 rounded-md bg-canvas px-2.5 py-0.5 font-mono text-xs font-semibold text-ink">
+                      <span className="shrink-0 rounded-md bg-well px-2.5 py-0.5 font-mono text-xs font-semibold text-ink">
                         {r.labor_surcharge_pct > 0
                           ? `+${r.labor_surcharge_pct} % pose`
                           : `TVA ${r.tva_rate.toFixed(1).replace('.', ',')} %`}
@@ -1158,7 +1158,7 @@ export function RulesPage({
                         type="button"
                         title={`Modifier ${r.id}`}
                         onClick={() => openRuleInEditor(r)}
-                        className="rounded p-1 text-muted transition hover:bg-canvas hover:text-brand"
+                        className="rounded p-1 text-muted transition hover:bg-well hover:text-brand"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                       </button>
@@ -1171,7 +1171,7 @@ export function RulesPage({
             </div>
           </div>
 
-          <div className="rounded-lg border border-hairline bg-white p-5 lg:col-span-4">
+          <div className="rounded-2xl border border-hairline bg-white p-5 lg:col-span-4">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-heading text-base font-bold text-ink">
                 Accords fournisseurs OKF ({agreements.length})
@@ -1192,7 +1192,7 @@ export function RulesPage({
                 <div
                   key={a.id}
                   className={`rounded-lg border p-3.5 ${
-                    a.active ? 'border-hairline bg-canvas' : 'border-red-200 bg-red-50/70'
+                    a.active ? 'border-hairline bg-well' : 'border-red-200 bg-red-50/70'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
