@@ -8,9 +8,11 @@ Copilote d'atelier pour PME de menuiserie RGE (cas fictif **Les Ateliers Michel*
 ## Liens en ligne (Démonstration V1)
 
 - **Interface web (Vercel + Backend connecté)** : https://artisan-copilot.vercel.app/
-- **API & Documentation interactive (Swagger Render)** : https://artisan-copilot-api.onrender.com/docs *(instance gratuite : prévoir ~30–50 s au premier réveil)*
+- **API & Documentation interactive (Swagger Render)** : https://artisan-copilot-api.onrender.com/docs *(instance gratuite : prévoir jusqu'à ~2 min au premier réveil ; lancer `scripts/warmup_and_check.sh` avant toute démonstration)*
 - **Miroir statique (GitHub Pages)** : https://ken-william.github.io/Artisan-Copilot/
 - **Manuel de prise en main client** : [`docs/GUIDE_UTILISATEUR.md`](docs/GUIDE_UTILISATEUR.md)
+- **Preuves chiffrées (chaque chiffre de la démo, sa source ou sa mesure)** : [`docs/PREUVES.md`](docs/PREUVES.md)
+- **Script de la vidéo de démonstration** : [`docs/SCRIPT_VIDEO.md`](docs/SCRIPT_VIDEO.md)
 
 ## Démarrage rapide en local (3 commandes)
 
@@ -61,6 +63,7 @@ docs/             # Manuel utilisateur client, Architecture & coûts, Audit data
 ## Limites connues (V1)
 
 - Les cotes spéciales hors grille standard (ex. fenêtre cintrée) bloquent le chiffrage automatique et exigent une saisie manuelle par le commercial.
+- **État en production à la date de livraison** : `GET /health` renvoie `neo4j_configured: false` et `graph_backend: okf-markdown`. Le graphe est donc servi depuis les fiches OKF en mémoire ; le Cypher (`GET /api/graph/cypher`) est généré et prêt à être chargé dans Neo4j, mais aucune instance Aura n'est branchée en ligne.
 - Connexion à un serveur Neo4j distant testée avec un driver simulé en CI (`test_16`, `test_17`) : prévoir une instance Neo4j Aura et ses variables d'environnement pour l'exécution distante permanente.
 - Hypothèses de trajet et panier repas par défaut (`45 min`, `0,65 €/km`, `12,50 €/poseur/j`, `2 €/h`, `7 h/j`) absentes de l'Excel initial, configurables dans **Paramètres & aide** et à confirmer avec Bruno.
 - Non modélisés dans le chiffrage devis (`pricing.py`) : location nacelle/échafaudage, supplément énergie, remise commerciale manuelle, condition `Sw >= 0,3` de `RGE-FEN-01` et répercussion automatique des hausses fournisseurs sur les prix de vente (la détection des dérives factures est en revanche active dans l'ETL et l'écran **Tarifs & factures**).
