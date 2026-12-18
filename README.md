@@ -1,6 +1,6 @@
 # Artisan-Copilot — Les Ateliers Michel
 
-Copilote d'atelier pour PME de menuiserie RGE (cas fictif **Les Ateliers Michel**, Le Lion-d'Angers / Angers) : pré-devis multi-fournisseurs et multi-TVA, graphe de gouvernance **OKF / Neo4j** sans RAG vectoriel, éditeur graphique des règles sans code, contrôle de marge sur factures scannées, connecteur **Airtable** et assistant **Google ADK**.
+Copilote d'atelier pour PME de menuiserie RGE (cas fictif **Les Ateliers Michel**, Le Lion-d'Angers / Angers) : pré-devis multi-fournisseurs et multi-TVA, graphe de gouvernance **OKF** (export **Cypher** compatible Neo4j) sans RAG vectoriel, éditeur graphique des règles sans code, contrôle de marge sur factures scannées, connecteur **Airtable** et assistant **Google ADK**.
 
 > [!IMPORTANT]
 > **Règle métier** : l'IA extrait et explique en citant ses sources ; le moteur Python + Graphe calcule à 100 % ; aucun devis ni tarif ne part sans validation humaine explicite de Bruno.
@@ -33,7 +33,7 @@ cd frontend && npm install && npm run dev
 
 ### 1. Livré et vérifié en V1 (Option 1 — 0 à 3 €/mois)
 - **Pipeline Data & SQL (`#2`)** : ingestion et nettoyage de 5 sources réelles en SQLite via SQLAlchemy (`95` devis uniques, `157 238 €` signés, `109` poses dont `+97 h` d'écart, `6` factures / `19` lignes, `219` écritures FEC, `28` alertes) — détail chiffré dans [`docs/ISSUE_2_DATA.md`](docs/ISSUE_2_DATA.md).
-- **Graphe OKF & Neo4j (`#3`)** : `28` fiches Markdown + YAML dans `data/okf/` (`14` produits, `9` règles RGE/TVA/majorations, `5` accords fournisseurs) chargées dans **Neo4j** en **Cypher** (`GET /api/graph/cypher`), avec repli automatique en mémoire sans serveur Neo4j.
+- **Graphe OKF & export Cypher Neo4j (`#3`)** : `28` fiches Markdown + YAML dans `data/okf/` (`14` produits, `9` règles RGE/TVA/majorations, `5` accords fournisseurs) exportées en **Cypher** (chargement Neo4j prêt, non branché en ligne) (`GET /api/graph/cypher`), avec repli automatique en mémoire sans serveur Neo4j.
 - **Éditeur graphique de gouvernance (sans code)** : directement dans l'onglet **Règles & transparence → Éditer & gouverner**, le dirigeant peut modifier un seuil thermique (`Uw`, `Ud`, `ΔR`), un taux de TVA, un accord fournisseur (ex. réactiver Millet) ou un produit et recharger le graphe instantanément.
 - **Moteur de prix déterministe (`#4`)** : TVA calculée ligne par ligne (jamais de TVA moyenne), majorations lues dans le graphe, trajet offert jusqu'à 45 min, vérification des accords, garde-fou sur-mesure (`requires_human_validation = True`), hypothèses atelier ajustables dans **Paramètres & aide**.
 - **API FastAPI + Agent Google ADK (`#5`)** : `5 FunctionTools` métier sans RAG vectoriel (`extract_chantier_notes`, `query_knowledge_graph`, `compute_deterministic_quote`, `query_atelier_kpis`, `check_supplier_agreements`) + pare-feu anti-injection (`sanitize_field_notes`) + repli déterministe sans clé Gemini.
