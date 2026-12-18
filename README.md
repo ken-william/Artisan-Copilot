@@ -1,6 +1,6 @@
 # Artisan-Copilot — Les Ateliers Michel
 
-Copilote d'atelier pour PME de menuiserie RGE (cas fictif **Les Ateliers Michel**, Le Lion-d'Angers / Angers) : pré-devis multi-fournisseurs et multi-TVA, graphe de gouvernance **OKF / Neo4j** sans RAG vectoriel, éditeur graphique des règles sans code, contrôle de marge sur factures scannées, connecteur **Airtable** et assistant **Google ADK**.
+Copilote d'atelier pour PME de menuiserie RGE (cas fictif **Les Ateliers Michel**, Le Lion-d'Angers / Angers) : pré-devis multi-fournisseurs et multi-TVA, graphe de gouvernance **OKF** (export **Cypher** compatible Neo4j) sans RAG vectoriel, éditeur graphique des règles sans code, contrôle de marge sur factures scannées, connecteur **Airtable** et assistant **Google ADK**.
 
 > [!IMPORTANT]
 > **Règle métier** : l'IA extrait et explique en citant ses sources ; le moteur Python + Graphe calcule à 100 % ; aucun devis ni tarif ne part sans validation humaine explicite de Bruno.
@@ -8,9 +8,11 @@ Copilote d'atelier pour PME de menuiserie RGE (cas fictif **Les Ateliers Michel*
 ## Liens en ligne (Démonstration V1)
 
 - **Interface web (Vercel + Backend connecté)** : https://artisan-copilot.vercel.app/
-- **API & Documentation interactive (Swagger Render)** : https://artisan-copilot-api.onrender.com/docs *(instance gratuite : prévoir ~30–50 s au premier réveil)*
+- **API & Documentation interactive (Swagger Render)** : https://artisan-copilot-api.onrender.com/docs *(instance gratuite : prévoir jusqu'à ~2 min au premier réveil ; lancer `scripts/warmup_and_check.sh` avant toute démonstration)*
 - **Miroir statique (GitHub Pages)** : https://ken-william.github.io/Artisan-Copilot/
 - **Manuel de prise en main client** : [`docs/GUIDE_UTILISATEUR.md`](docs/GUIDE_UTILISATEUR.md)
+- **Preuves chiffrées (chaque chiffre de la démo, sa source ou sa mesure)** : [`docs/PREUVES.md`](docs/PREUVES.md)
+- **Script de la vidéo de démonstration** : [`docs/SCRIPT_VIDEO.md`](docs/SCRIPT_VIDEO.md)
 
 ## Démarrage rapide en local (3 commandes)
 
@@ -31,7 +33,7 @@ cd frontend && npm install && npm run dev
 
 ### 1. Livré et vérifié en V1 (Option 1 — 0 à 3 €/mois)
 - **Pipeline Data & SQL (`#2`)** : ingestion et nettoyage de 5 sources réelles en SQLite via SQLAlchemy (`95` devis uniques, `157 238 €` signés, `109` poses dont `+97 h` d'écart, `6` factures / `19` lignes, `219` écritures FEC, `28` alertes) — détail chiffré dans [`docs/ISSUE_2_DATA.md`](docs/ISSUE_2_DATA.md).
-- **Graphe OKF & Neo4j (`#3`)** : `28` fiches Markdown + YAML dans `data/okf/` (`14` produits, `9` règles RGE/TVA/majorations, `5` accords fournisseurs) chargées dans **Neo4j** en **Cypher** (`GET /api/graph/cypher`), avec repli automatique en mémoire sans serveur Neo4j.
+- **Graphe OKF & export Cypher Neo4j (`#3`)** : `28` fiches Markdown + YAML dans `data/okf/` (`14` produits, `9` règles RGE/TVA/majorations, `5` accords fournisseurs) exportées en **Cypher** (chargement Neo4j prêt, non branché en ligne) (`GET /api/graph/cypher`), avec repli automatique en mémoire sans serveur Neo4j.
 - **Éditeur graphique de gouvernance (sans code)** : directement dans l'onglet **Règles & transparence → Éditer & gouverner**, le dirigeant peut modifier un seuil thermique (`Uw`, `Ud`, `ΔR`), un taux de TVA, un accord fournisseur (ex. réactiver Millet) ou un produit et recharger le graphe instantanément.
 - **Moteur de prix déterministe (`#4`)** : TVA calculée ligne par ligne (jamais de TVA moyenne), majorations lues dans le graphe, trajet offert jusqu'à 45 min, vérification des accords, garde-fou sur-mesure (`requires_human_validation = True`), hypothèses atelier ajustables dans **Paramètres & aide**.
 - **API FastAPI + Agent Google ADK (`#5`)** : `5 FunctionTools` métier sans RAG vectoriel (`extract_chantier_notes`, `query_knowledge_graph`, `compute_deterministic_quote`, `query_atelier_kpis`, `check_supplier_agreements`) + pare-feu anti-injection (`sanitize_field_notes`) + repli déterministe sans clé Gemini.
@@ -61,6 +63,7 @@ docs/             # Manuel utilisateur client, Architecture & coûts, Audit data
 ## Limites connues (V1)
 
 - Les cotes spéciales hors grille standard (ex. fenêtre cintrée) bloquent le chiffrage automatique et exigent une saisie manuelle par le commercial.
+- **État en production à la date de livraison** : `GET /health` renvoie `neo4j_configured: false` et `graph_backend: okf-markdown`. Le graphe est donc servi depuis les fiches OKF en mémoire ; le Cypher (`GET /api/graph/cypher`) est généré et prêt à être chargé dans Neo4j, mais aucune instance Aura n'est branchée en ligne.
 - Connexion à un serveur Neo4j distant testée avec un driver simulé en CI (`test_16`, `test_17`) : prévoir une instance Neo4j Aura et ses variables d'environnement pour l'exécution distante permanente.
 - Hypothèses de trajet et panier repas par défaut (`45 min`, `0,65 €/km`, `12,50 €/poseur/j`, `2 €/h`, `7 h/j`) absentes de l'Excel initial, configurables dans **Paramètres & aide** et à confirmer avec Bruno.
 - Non modélisés dans le chiffrage devis (`pricing.py`) : location nacelle/échafaudage, supplément énergie, remise commerciale manuelle, condition `Sw >= 0,3` de `RGE-FEN-01` et répercussion automatique des hausses fournisseurs sur les prix de vente (la détection des dérives factures est en revanche active dans l'ETL et l'écran **Tarifs & factures**).
