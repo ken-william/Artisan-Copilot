@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: artisan-copilot-api
+    runtime: python
+    branch: develop
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: GEMINI_MODEL
+        value: gemini-3.1-flash-lite
+      - key: CORS_ORIGINS
+        value: https://ken-william.github.io,http://localhost:5173
+      - key: CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+      - key: GOOGLE_API_KEY
+        sync: false
+      # NEO4J_URI, NEO4J_USER et NEO4J_PASSWORD ont des valeurs par défaut sûres dans app/config.py
+      # et peuvent être ajoutés manuellement dans Render Environment une fois l'Issue #3 (Neo4j Aura) prête.
